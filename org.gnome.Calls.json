@@ -11,6 +11,7 @@
         "--socket=pulseaudio",
         "--share=network",
         "--system-talk-name=org.freedesktop.ModemManager1",
+        "--system-talk-name=org.freedesktop.NetworkManager",
         "--talk-name=org.gnome.evolution.dataserver.AddressBook10",
         "--talk-name=org.gnome.evolution.dataserver.Sources5",
         "--talk-name=im.pidgin.purple.PurpleService",
@@ -349,6 +350,90 @@
                     "type": "git",
                     "url": "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info",
                     "branch": "main"
+                }
+            ]
+        },
+        {
+            "modules": [
+                {
+                    "name": "libndp",
+                    "buildsystem": "autotools",
+                    "cleanup": [
+                        "/bin",
+                        "/include",
+                        "/lib",
+                        "/share/man"
+                    ],
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/jpirko/libndp/archive/v1.9.tar.gz",
+                            "sha256": "e564f5914a6b1b799c3afa64c258824a801c1b79a29e2fe6525b682249c65261",
+                            "x-checker-data": {
+                                "type": "anitya",
+                                "project-id": 14944,
+                                "stable-only": true,
+                                "url-template": "https://github.com/jpirko/libndp/archive/v$version.tar.gz"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "name": "NetworkManager",
+            "buildsystem": "meson",
+            "config-opts": [
+                "-Dsystemdsystemunitdir=no",
+                "-Dsystemdsystemgeneratordir=no",
+                "-Ddbus_conf_dir=/app/etc/dbus-1/system.d",
+                "-Diptables=/usr/bin/true",
+                "-Ddnsmasq=/usr/bin/true",
+                "-Dsession_tracking=no",
+                "-Dselinux=false",
+                "-Dsystemd_journal=false",
+                "-Dlibaudit=no",
+                "-Dwext=false",
+                "-Dwifi=false",
+                "-Dppp=false",
+                "-Dmodem_manager=false",
+                "-Dovs=false",
+                "-Dclat=false",
+                "-Dnbft=false",
+                "-Dnmcli=false",
+                "-Dnmtui=false",
+                "-Dreadline=none",
+                "-Dintrospection=false",
+                "-Dvapi=false",
+                "-Ddocs=false",
+                "-Dman=false",
+                "-Dtests=no",
+                "-Dfirewalld_zone=false",
+                "-Dlibpsl=false",
+                "-Dqt=false",
+                "-Dnm_cloud_setup=false"
+            ],
+            "cleanup": [
+                "/bin",
+                "/etc",
+                "/include",
+                "/lib/NetworkManager",
+                "/lib/pkgconfig",
+                "/lib/udev",
+                "/libexec",
+                "/sbin",
+                "/share/dbus-1",
+                "/share/polkit-1",
+                "/var"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager.git",
+                    "tag": "1.58.1",
+                    "commit": "7406dfbcc35beed79bf2734e3e7376ead320bd99",
+                    "x-checker-data": {
+                        "type": "git",
+                        "tag-pattern": "^([\\d.]+)$"
+                    }
                 }
             ]
         },

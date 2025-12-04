@@ -40,6 +40,7 @@ calls_deps = [
   dependency('libcallaudio-0.1'),
   dependency('libebook-contacts-1.2'),
   dependency('libfeedback-0.0'),
+  dependency('libnm'),
   dependency('libpeas-2'),
   dependency('libsecret-1'),
   libcall_ui_dep,
