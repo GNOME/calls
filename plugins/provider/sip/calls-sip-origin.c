@@ -976,8 +976,9 @@ setup_nua (CallsSipOrigin *self)
   if (!sip_test_env || sip_test_env[0] == '\0') {
     CallsNetworkWatch *nw = calls_network_watch_get_default ();
     if (nw) {
-      ipv4_bind = calls_network_watch_get_ipv4 (nw);
-      ipv6_bind = calls_network_watch_get_ipv6 (nw);
+      /* There's no address before the first lookup */
+      ipv4_bind = calls_network_watch_get_ipv4 (nw) ?: ipv4_bind;
+      ipv6_bind = calls_network_watch_get_ipv6 (nw) ?: ipv6_bind;
     }
   }
 

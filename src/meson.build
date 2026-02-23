@@ -32,7 +32,7 @@ calls_includes = [top_include, src_include]
 calls_deps = [
   dependency('folks'),
   dependency('gmobile', version: '>= 0.3.0'),
-  dependency('gobject-2.0', version: '>= 2.74'),
+  dependency('gobject-2.0', version: '>= 2.76'),
   dependency('gom-1.0'),
   dependency('gsound'),
   dependency('gtk4', version: '>= @0@'.format(gtk_version)),
@@ -40,7 +40,7 @@ calls_deps = [
   dependency('libcallaudio-0.1'),
   dependency('libebook-contacts-1.2'),
   dependency('libfeedback-0.0'),
-  dependency('libnm'),
+  dependency('libnm', version: '>= 1.24'),
   dependency('libpeas-2'),
   dependency('libsecret-1'),
   libcall_ui_dep,

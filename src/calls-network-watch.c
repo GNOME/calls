@@ -28,28 +28,21 @@
 
 #include <gio/gio.h>
 
-#include <arpa/inet.h>
-#include <linux/rtnetlink.h>
+#include <NetworkManager.h>
 
 /**
  * SECTION:calls-network-watch
- * @short_description: Watches network interfaces
+ * @short_description: Watches network interfaces via NetworkManager
  * @Title: CallsNetworkWatch
  *
- * The #CallsNetworkWatch uses rtnetlink messages to keep
+ * The #CallsNetworkWatch uses the NetworkManager D-Bus API to keep
  * track of network interfaces.
  *
  * This allows the sofia SIP stack to bind to the
  * correct interface and can later help in deciding which codec to
- * use for media (f.e. lower bandwidth on a metered connection).
+ * use for media (e.g. lower bandwidth on a metered connection).
  */
 
-
-typedef struct {
-  struct nlmsghdr n;
-  struct rtmsg    r;
-  char            buf[1024];
-} RequestData;
 
 enum {
   PROP_0,
@@ -66,245 +59,335 @@ enum {
 static guint signals[N_SIGNALS];
 
 
-typedef struct _CallsNetworkWatch {
-  GObject      parent;
+#define REFRESH_SETTLE_MS 300
 
-  RequestData *req;
-  int          fd;
-  unsigned int seq;
-  char         buf[1024]; /* buffer for responses to rtnetlink requests */
+struct _CallsNetworkWatch {
+  GObject       parent;
 
-  guint        timeout_id;
+  GCancellable *cancellable;
 
-  gboolean     repeated_warning;
+  NMClient     *nm_client;
 
-  char        *ipv4;
-  char        *ipv6;
-  char         tmp_addr[INET6_ADDRSTRLEN];
-} CallsNetworkWatch;
+  char         *ipv4;
+  char         *ipv6;
 
+  guint         refresh_id;
+};
 
-static void initable_iface_init (GInitableIface *iface);
-
-G_DEFINE_TYPE_WITH_CODE (CallsNetworkWatch, calls_network_watch, G_TYPE_OBJECT,
-                         G_IMPLEMENT_INTERFACE (G_TYPE_INITABLE, initable_iface_init))
-
-#define DUMMY_TARGET_V4 "1.2.3.4"
-#define DUMMY_TARGET_V6 "::1.2.3.4"
+G_DEFINE_TYPE (CallsNetworkWatch, calls_network_watch, G_TYPE_OBJECT)
 
 static gboolean
-req_route_v4 (CallsNetworkWatch *self)
+address_is_ula (GInetAddress *addr)
 {
-  int addr_len = 4;
-  int len = RTA_LENGTH (addr_len);
-  struct rtattr *rta;
+  const guint8 *bytes;
 
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
-
-  self->req->n.nlmsg_len = NLMSG_LENGTH (sizeof (struct rtmsg));
-  self->req->n.nlmsg_flags = NLM_F_REQUEST;
-  self->req->n.nlmsg_type = RTM_GETROUTE;
-  self->req->r.rtm_family = AF_INET;
-
-
-  rta = ((struct rtattr *) (((void *) (self->req)) +
-                            NLMSG_ALIGN (self->req->n.nlmsg_len)));
-  rta->rta_type = RTA_DST;
-  rta->rta_len = len;
-
-  /* use a dummy target destination */
-  if (inet_pton (AF_INET, DUMMY_TARGET_V4, RTA_DATA (rta)) != 1)
+  /* fc00::/7, NetworkManager's nm_ip6_addr_is_ula () isn't public */
+  if (g_inet_address_get_family (addr) != G_SOCKET_FAMILY_IPV6)
     return FALSE;
 
-  self->req->n.nlmsg_len = NLMSG_ALIGN (self->req->n.nlmsg_len) + RTA_ALIGN (len);
+  bytes = g_inet_address_to_bytes (addr);
 
-  return TRUE;
-}
-
-
-static gboolean
-req_route_v6 (CallsNetworkWatch *self)
-{
-  int addr_len = 16;
-  int len = RTA_LENGTH (addr_len);
-  struct rtattr *rta;
-
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
-
-  self->req->n.nlmsg_len = NLMSG_LENGTH (sizeof (struct rtmsg));
-  self->req->n.nlmsg_flags = NLM_F_REQUEST;
-  self->req->n.nlmsg_type = RTM_GETROUTE;
-  self->req->r.rtm_family = AF_INET6;
-
-  rta = ((struct rtattr *) (((void *) (self->req)) +
-                            NLMSG_ALIGN (self->req->n.nlmsg_len)));
-  rta->rta_type = RTA_DST;
-  rta->rta_len = len;
-
-  /* use a dummy target destination */
-  if (inet_pton (AF_INET6, DUMMY_TARGET_V6, RTA_DATA (rta)) != 1)
-    return FALSE;
-
-  self->req->n.nlmsg_len = NLMSG_ALIGN (self->req->n.nlmsg_len) + RTA_ALIGN (len);
-
-  return TRUE;
-}
-
-#undef DUMMY_TARGET_V4
-#undef DUMMY_TARGET_V6
-
-static gboolean
-talk_rtnl (CallsNetworkWatch *self)
-{
-  struct iovec iov;
-  struct iovec riov;
-  struct sockaddr_nl nladdr = { .nl_family = AF_NETLINK };
-  struct msghdr msg = {
-    .msg_name = &nladdr,
-    .msg_namelen = sizeof (nladdr),
-    .msg_iov = &iov,
-    .msg_iovlen = 1,
-  };
-
-  struct nlmsghdr *h;
-  int status;
-
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
-
-  iov.iov_base = (void *) &self->req->n;
-  iov.iov_len = self->req->n.nlmsg_len;
-  self->req->n.nlmsg_seq = self->seq++;
-
-  status = sendmsg (self->fd, &msg, 0);
-  if (status < 0) {
-    g_warning ("Could not send rtnetlink: %d", errno);
-    return FALSE;
-  }
-
-  /* change msg to use response iov */
-  riov.iov_base = self->buf;
-  riov.iov_len = sizeof (self->buf);
-
-  msg.msg_iov = &riov;
-  msg.msg_iovlen = 1;
-
-  status = recvmsg (self->fd, &msg, 0);
-
-  if (status == -1) {
-    g_warning ("Could not receive rtnetlink: %d", errno);
-    return FALSE;
-  }
-
-  h = (struct nlmsghdr *) self->buf;
-  if (h->nlmsg_type == NLMSG_ERROR) {
-    /* TODO figure out why this fails and provide more information in the warning */
-    if (!self->repeated_warning)
-      g_warning ("Unexpected error response to netlink request while trying "
-                 "to fetch local IP address");
-
-    self->repeated_warning = TRUE;
-    return FALSE;
-  }
-
-  self->repeated_warning = FALSE;
-
-  return TRUE;
+  return (bytes[0] & 0xfe) == 0xfc;
 }
 
 static gboolean
-get_prefsrc (CallsNetworkWatch *self,
-             int                family)
+address_is_shared (GInetAddress *addr)
 {
-  struct nlmsghdr *h;
-  struct rtmsg *r;
-  struct rtattr *rta;
-  int len;
-  gboolean found = FALSE;
+  const guint8 *bytes;
 
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
+  /* Carrier-grade NAT, 100.64.0.0/10 */
+  if (g_inet_address_get_family (addr) != G_SOCKET_FAMILY_IPV4)
+    return FALSE;
 
-  h = (struct nlmsghdr *) self->buf;
-  r = NLMSG_DATA (self->buf);
-  rta = RTM_RTA (r);
-  len = h->nlmsg_len - NLMSG_LENGTH (sizeof (*r));
+  bytes = g_inet_address_to_bytes (addr);
 
-  while (RTA_OK (rta, len)) {
-    if (rta->rta_type == RTA_PREFSRC) {
-      found = TRUE;
-      break;
+  return bytes[0] == 100 && (bytes[1] & 0xc0) == 0x40;
+}
+
+static gboolean
+address_is_usable (GInetAddress *addr)
+{
+  return !g_inet_address_get_is_any (addr) &&
+         !g_inet_address_get_is_loopback (addr) &&
+         !g_inet_address_get_is_link_local (addr) &&
+         !g_inet_address_get_is_multicast (addr);
+}
+
+/* Prefer globally routable addresses */
+static uint
+address_priority (GInetAddress *addr)
+{
+  if (g_inet_address_get_is_site_local (addr) || /* RFC 1918, fec0::/10 */
+      address_is_ula (addr) ||
+      address_is_shared (addr))
+    return 1;
+
+  return 2;
+}
+
+static char *
+get_best_address (NMIPConfig *cfg)
+{
+  const GPtrArray *addrs;
+  char *best = NULL;
+  uint best_priority = 0;
+
+  if (cfg == NULL)
+    return NULL;
+
+  addrs = nm_ip_config_get_addresses (cfg);
+
+  for (uint i = 0; i < addrs->len; i++) {
+    g_autoptr (GInetAddress) addr = NULL;
+    uint priority;
+    const char *ip = nm_ip_address_get_address (addrs->pdata[i]);
+
+    addr = g_inet_address_new_from_string (ip);
+    if (addr == NULL)
+      continue;
+
+    if (!address_is_usable (addr))
+      continue;
+
+    priority = address_priority (addr);
+
+    if (best == NULL || priority > best_priority) {
+      g_set_str (&best, ip);
+      best_priority = priority;
     }
-    rta = RTA_NEXT (rta, len);
   }
 
-  if (!found)
-    return FALSE;
+  return best;
+}
 
-  if (family == AF_INET) {
-    inet_ntop (AF_INET, RTA_DATA (rta), self->tmp_addr, INET_ADDRSTRLEN);
-  } else if (family == AF_INET6) {
-    inet_ntop (AF_INET6, RTA_DATA (rta), self->tmp_addr, INET6_ADDRSTRLEN);
-  } else {
-    return FALSE;
+/* Like the kernel, go by the lowest-metric default route. Unlike the
+ * primary connection, this also covers VPNs NetworkManager doesn't manage. */
+static NMIPConfig *
+get_default_route_config (CallsNetworkWatch *self,
+                          gboolean           ipv6)
+{
+  const GPtrArray *devs = nm_client_get_devices (self->nm_client);
+  NMIPConfig *best_cfg = NULL;
+  gint64 best_metric = G_MAXINT64;
+
+  for (uint i = 0; i < devs->len; i++) {
+    NMDevice *dev = devs->pdata[i];
+    NMIPConfig *cfg;
+    GPtrArray *routes;
+
+    cfg = ipv6 ? nm_device_get_ip6_config (dev) : nm_device_get_ip4_config (dev);
+    if (cfg == NULL)
+      continue;
+
+    routes = nm_ip_config_get_routes (cfg);
+
+    for (uint j = 0; j < routes->len; j++) {
+      NMIPRoute *route = routes->pdata[j];
+      gint64 metric;
+
+      if (nm_ip_route_get_prefix (route) != 0)
+        continue;
+
+      metric = nm_ip_route_get_metric (route);
+      if (metric < best_metric) {
+        best_metric = metric;
+        best_cfg = cfg;
+      }
+    }
   }
 
-  return TRUE;
+  return best_cfg;
 }
 
-static gboolean
-fetch_ipv4 (CallsNetworkWatch *self)
+static char *
+pick_address (CallsNetworkWatch *self,
+              gboolean           ipv6)
 {
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
+  NMIPConfig *cfg = get_default_route_config (self, ipv6);
+  NMActiveConnection *primary;
 
-  if (!req_route_v4 (self))
-    return FALSE;
+  if (cfg != NULL)
+    return get_best_address (cfg);
 
-  if (!talk_rtnl (self))
-    return FALSE;
+  /* No default route: fall back to the primary connection */
+  primary = nm_client_get_primary_connection (self->nm_client);
+  if (primary == NULL)
+    return NULL;
 
-  return get_prefsrc (self, AF_INET);
+  return get_best_address (ipv6 ? nm_active_connection_get_ip6_config (primary) :
+                           nm_active_connection_get_ip4_config (primary));
 }
 
-static gboolean
-fetch_ipv6 (CallsNetworkWatch *self)
+static void
+refresh_ips (CallsNetworkWatch *self)
 {
-  g_assert (CALLS_IS_NETWORK_WATCH (self));
+  g_autofree char *new4 = NULL;
+  g_autofree char *new6 = NULL;
+  gboolean changed = FALSE;
 
-  if (!req_route_v6 (self))
-    return FALSE;
+  /* Keep the addresses while NetworkManager restarts */
+  if (!nm_client_get_nm_running (self->nm_client)) {
+    g_warning_once ("NetworkManager is not running; network changes will not be detected");
+    return;
+  }
 
-  if (!talk_rtnl (self))
-    return FALSE;
+  g_debug ("Refreshing IP addresses");
 
-  return get_prefsrc (self, AF_INET6);
-}
+  new4 = pick_address (self, FALSE);
+  new6 = pick_address (self, TRUE);
 
-
-static gboolean
-on_watch_network (CallsNetworkWatch *self)
-{
-  gboolean changed_v4 = FALSE;
-  gboolean changed_v6 = FALSE;
-
-  changed_v4 = fetch_ipv4 (self) && g_strcmp0 (self->tmp_addr, self->ipv4) != 0;
-  if (changed_v4) {
-    g_free (self->ipv4);
-    self->ipv4 = g_strdup (self->tmp_addr);
-    g_debug ("New IPv4: %s", self->ipv4);
+  /* Keep the last address while there is none, e.g. when briefly offline */
+  if (new4 != NULL && g_set_str (&self->ipv4, new4)) {
+    g_debug ("IPv4 address changed to '%s'", new4);
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IPV4]);
+    changed = TRUE;
   }
-
-  changed_v6 = fetch_ipv6 (self) && g_strcmp0 (self->tmp_addr, self->ipv6) != 0;
-  if (changed_v6) {
-    g_free (self->ipv6);
-    self->ipv6 = g_strdup (self->tmp_addr);
-    g_debug ("New IPv6: %s", self->ipv6);
+  if (new6 != NULL && g_set_str (&self->ipv6, new6)) {
+    g_debug ("IPv6 address changed to '%s'", new6);
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IPV6]);
+    changed = TRUE;
   }
 
-  if (changed_v4 || changed_v6)
+  if (changed) {
+    g_debug ("Emitting 'network-changed' signal");
     g_signal_emit (self, signals[NETWORK_CHANGED], 0);
+  }
+}
 
-  return G_SOURCE_CONTINUE;
+static void
+on_refresh_timeout (gpointer user_data)
+{
+  CallsNetworkWatch *self = CALLS_NETWORK_WATCH (user_data);
+
+  self->refresh_id = 0;
+  refresh_ips (self);
+}
+
+/* A network change comes with a burst of notifications, refresh once */
+static void
+schedule_refresh (CallsNetworkWatch *self)
+{
+  if (self->refresh_id != 0)
+    return;
+
+  self->refresh_id = g_timeout_add_once (REFRESH_SETTLE_MS, on_refresh_timeout, self);
+}
+
+/* Address and route changes don't notify on the device, as NetworkManager
+ * updates its IP configs in place */
+static void
+watch_config (CallsNetworkWatch *self,
+              NMIPConfig        *cfg)
+{
+  if (cfg == NULL)
+    return;
+
+  /* Don't stack handlers when a device reuses its config object */
+  g_signal_handlers_disconnect_by_data (cfg, self);
+  g_signal_connect_object (cfg, "notify::addresses",
+                           G_CALLBACK (schedule_refresh), self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (cfg, "notify::routes",
+                           G_CALLBACK (schedule_refresh), self,
+                           G_CONNECT_SWAPPED);
+}
+
+static void
+watch_device_configs (CallsNetworkWatch *self,
+                      NMDevice          *device)
+{
+  watch_config (self, nm_device_get_ip4_config (device));
+  watch_config (self, nm_device_get_ip6_config (device));
+}
+
+static void
+on_device_config_changed (NMDevice   *device,
+                          GParamSpec *pspec,
+                          gpointer    user_data)
+{
+  CallsNetworkWatch *self = CALLS_NETWORK_WATCH (user_data);
+
+  watch_device_configs (self, device);
+  schedule_refresh (self);
+}
+
+static void
+watch_device (CallsNetworkWatch *self,
+              NMDevice          *device)
+{
+  g_signal_connect_object (device, "notify::ip4-config",
+                           G_CALLBACK (on_device_config_changed), self,
+                           G_CONNECT_DEFAULT);
+  g_signal_connect_object (device, "notify::ip6-config",
+                           G_CALLBACK (on_device_config_changed), self,
+                           G_CONNECT_DEFAULT);
+  watch_device_configs (self, device);
+}
+
+static void
+on_device_added (NMClient          *client,
+                 NMDevice          *device,
+                 CallsNetworkWatch *self)
+{
+  watch_device (self, device);
+  schedule_refresh (self);
+}
+
+static void
+on_device_removed (NMClient          *client,
+                   NMDevice          *device,
+                   CallsNetworkWatch *self)
+{
+  g_signal_handlers_disconnect_by_data (device, self);
+  schedule_refresh (self);
+}
+
+static void
+on_new_nm_client (GObject      *object,
+                  GAsyncResult *res,
+                  gpointer      user_data)
+{
+  CallsNetworkWatch *self;
+  NMClient *client;
+  const GPtrArray *devs;
+  g_autoptr (GError) error = NULL;
+
+  client = NM_CLIENT (g_async_initable_new_finish (G_ASYNC_INITABLE (object),
+                                                   res, &error));
+
+  /* self may already be gone when cancelled */
+  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+    return;
+
+  self = CALLS_NETWORK_WATCH (user_data);
+  self->nm_client = client;
+  if (self->nm_client == NULL) {
+    g_warning ("Failed to create NMClient: %s",
+               error != NULL ? error->message : "(no error)");
+    return;
+  }
+
+  g_signal_connect_object (self->nm_client, "notify::primary-connection",
+                           G_CALLBACK (schedule_refresh), self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->nm_client, "notify::active-connections",
+                           G_CALLBACK (schedule_refresh), self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->nm_client, "notify::nm-running",
+                           G_CALLBACK (schedule_refresh), self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->nm_client, "device-added",
+                           G_CALLBACK (on_device_added), self,
+                           G_CONNECT_DEFAULT);
+  g_signal_connect_object (self->nm_client, "device-removed",
+                           G_CALLBACK (on_device_removed), self,
+                           G_CONNECT_DEFAULT);
+
+  devs = nm_client_get_devices (self->nm_client);
+  for (uint i = 0; i < devs->len; i++)
+    watch_device (self, devs->pdata[i]);
+
+  refresh_ips (self);
 }
 
 static void
@@ -336,11 +419,16 @@ calls_network_watch_finalize (GObject *object)
 {
   CallsNetworkWatch *self = CALLS_NETWORK_WATCH (object);
 
-  g_source_remove (self->timeout_id);
-  g_free (self->req);
+  g_debug ("Finalizing CallsNetworkWatch");
+
+  g_cancellable_cancel (self->cancellable);
+  g_clear_object (&self->cancellable);
+
+  g_clear_handle_id (&self->refresh_id, g_source_remove);
+  g_clear_object (&self->nm_client);
+
   g_free (self->ipv4);
   g_free (self->ipv6);
-  close (self->fd);
 
   G_OBJECT_CLASS (calls_network_watch_parent_class)->finalize (object);
 }
@@ -382,62 +470,31 @@ calls_network_watch_class_init (CallsNetworkWatchClass *klass)
 static void
 calls_network_watch_init (CallsNetworkWatch *self)
 {
-  self->seq = time (NULL);
-  self->req = g_new0 (RequestData, 1);
-  self->timeout_id = g_timeout_add_seconds (15,
-                                            G_SOURCE_FUNC (on_watch_network),
-                                            self);
+  g_debug ("Initializing CallsNetworkWatch");
+
+  self->cancellable = g_cancellable_new ();
+  /* We only read, so skip the polkit permission checks */
+  g_async_initable_new_async (NM_TYPE_CLIENT, G_PRIORITY_DEFAULT,
+                              self->cancellable, on_new_nm_client, self,
+                              NM_CLIENT_INSTANCE_FLAGS,
+                              NM_CLIENT_INSTANCE_FLAGS_NO_AUTO_FETCH_PERMISSIONS,
+                              NULL);
 }
 
 
-static gboolean
-calls_network_watch_initable_init (GInitable    *initable,
-                                   GCancellable *cancelable,
-                                   GError      **error)
-{
-  CallsNetworkWatch *self = CALLS_NETWORK_WATCH (initable);
-
-  self->fd = socket (AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
-  if (self->fd == -1 && error) {
-    int errsv = errno;
-    g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                 "Failed to create netlink socket: %d", errsv);
-    return FALSE;
-  }
-
-  if (fetch_ipv4 (self))
-    self->ipv4 = g_strdup (self->tmp_addr);
-  else
-    self->ipv4 = g_strdup ("127.0.0.1");
-
-  if (fetch_ipv6 (self))
-    self->ipv6 = g_strdup (self->tmp_addr);
-  else
-    self->ipv6 = g_strdup ("::1");
-
-  return TRUE;
-}
-
-
-static void
-initable_iface_init (GInitableIface *iface)
-{
-  iface->init = calls_network_watch_initable_init;
-}
-
-
+/**
+ * calls_network_watch_get_default:
+ *
+ * Returns: (transfer none): The shared network watch
+ */
 CallsNetworkWatch *
 calls_network_watch_get_default (void)
 {
   static CallsNetworkWatch *instance;
 
-  if (instance == NULL) {
-    g_autoptr (GError) error = NULL;
-    instance = g_initable_new (CALLS_TYPE_NETWORK_WATCH, NULL, &error, NULL);
+  if (instance == NULL)
+    instance = g_object_new (CALLS_TYPE_NETWORK_WATCH, NULL);
 
-    if (!instance)
-      g_warning ("Network watch could not be initialized: %s", error->message);
-  }
   return instance;
 }
 
@@ -458,3 +515,4 @@ calls_network_watch_get_ipv6 (CallsNetworkWatch *self)
 
   return self->ipv6;
 }
+
