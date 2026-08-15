@@ -90,8 +90,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/google/libphonenumber.git",
-                    "tag": "v9.0.14",
-                    "commit": "ef5facd4d0881041cd776e518df4ba94e01cfd08"
+                    "tag": "v9.0.40",
+                    "commit": "9d77a67180fc7d342bf04da469968501317bbc91"
                 }
             ],
             "subdir": "cpp",
