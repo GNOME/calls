@@ -54,6 +54,7 @@ enum {
   PROP_COUNTRY_CODE,
   PROP_PRIMARY_INFO,
   PROP_SECONDARY_INFO,
+  PROP_FAVOURITE,
   PROP_LAST_PROP,
 };
 static GParamSpec *props[PROP_LAST_PROP];
@@ -102,6 +103,15 @@ notify_avatar (CallsBestMatch *self)
 
 
 static void
+notify_favourite (CallsBestMatch *self)
+{
+  g_assert (CALLS_IS_BEST_MATCH (self));
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_FAVOURITE]);
+}
+
+
+static void
 update_best_match (CallsBestMatch *self)
 {
   GeeSortedSet *individuals = folks_search_view_get_individuals (self->view);
@@ -132,11 +142,16 @@ update_best_match (CallsBestMatch *self)
                               "notify::avatar",
                               G_CALLBACK (notify_avatar),
                               self);
+    g_signal_connect_swapped (self->matched_individual,
+                              "notify::is-favourite",
+                              G_CALLBACK (notify_favourite),
+                              self);
     notify_has_individual = TRUE;
   }
 
   notify_name (self);
   notify_avatar (self);
+  notify_favourite (self);
   if (notify_has_individual)
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_HAS_INDIVIDUAL]);
 }
@@ -213,6 +228,11 @@ get_property (GObject    *object,
   case PROP_SECONDARY_INFO:
     g_value_set_string (value,
                         calls_best_match_get_secondary_info (self));
+    break;
+
+  case PROP_FAVOURITE:
+    g_value_set_boolean (value,
+                         calls_best_match_is_favourite (self));
     break;
 
   default:
@@ -299,6 +319,13 @@ calls_best_match_class_init (CallsBestMatchClass *klass)
                          NULL,
                          G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY);
 
+  props[PROP_FAVOURITE] =
+    g_param_spec_boolean ("favourite",
+                          "Favourite",
+                          "Whether the matching contact is marked as favourite",
+                          FALSE,
+                          G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY);
+
   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
 }
 
@@ -346,16 +373,19 @@ calls_best_match_has_individual (CallsBestMatch *self)
 gboolean
 calls_best_match_is_favourite (CallsBestMatch *self)
 {
-  gboolean fav;
+  FolksFavouriteDetails *details;
 
   g_return_val_if_fail (CALLS_IS_BEST_MATCH (self), FALSE);
 
   if (!self->matched_individual)
     return FALSE;
 
-  g_object_get (G_OBJECT (self->matched_individual), "favourite", &fav, NULL);
+  if (!FOLKS_IS_FAVOURITE_DETAILS (self->matched_individual))
+    return FALSE;
 
-  return fav;
+  details = FOLKS_FAVOURITE_DETAILS (self->matched_individual);
+
+  return folks_favourite_details_get_is_favourite (details);
 }
 
 /**

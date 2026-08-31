@@ -23,6 +23,7 @@ test_contacts_null_contact (void)
 
   g_assert_cmpstr (calls_best_match_get_primary_info (best_match), ==, "Anonymous caller");
   g_assert_cmpstr (calls_best_match_get_secondary_info (best_match), ==, "");
+  g_assert_false (calls_best_match_is_favourite (best_match));
 }
 
 
@@ -38,6 +39,7 @@ test_contacts_empty_contact (void)
 
   g_assert_cmpstr (calls_best_match_get_primary_info (best_match), ==, "Anonymous caller");
   g_assert_cmpstr (calls_best_match_get_secondary_info (best_match), ==, "");
+  g_assert_false (calls_best_match_is_favourite (best_match));
 }
 
 
@@ -54,6 +56,7 @@ test_contacts_unknown_contact (void)
 
   g_assert_cmpstr (calls_best_match_get_primary_info (best_match), ==, id);
   g_assert_cmpstr (calls_best_match_get_secondary_info (best_match), ==, "");
+  g_assert_false (calls_best_match_is_favourite (best_match));
 }
 
 /* TODO set up folks keyfile backend to test "known" contact */
