@@ -33,5 +33,11 @@
       otherwise you must set the TLS transport.</description>
     </key>
 
+    <key name="favourite-ring-tone" type="s">
+      <default>''</default>
+      <summary>Sound file to use for ringing favourite contacts</summary>
+      <description>The sound file to use as a ring tone when receiving a call from a favourite contact. If empty, favourite contacts use the regular ring tone.</description>
+    </key>
+
   </schema>
 </schemalist>
