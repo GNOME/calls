@@ -48,5 +48,8 @@ void           calls_settings_set_preferred_audio_codecs     (CallsSettings     
 gboolean       calls_settings_get_always_allow_sdes          (CallsSettings *self);
 void           calls_settings_set_always_allow_sdes          (CallsSettings *self,
                                                               gboolean       enabled);
+const char    *calls_settings_get_favourite_ring_tone        (CallsSettings *self);
+void           calls_settings_set_favourite_ring_tone        (CallsSettings *self,
+                                                              const char    *ring_tone);
 
 G_END_DECLS
