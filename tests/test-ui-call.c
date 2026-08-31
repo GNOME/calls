@@ -51,6 +51,7 @@ test_cui_call_properties (void)
   CuiCall *cui_call; /* so we can avoid having to cast all the time */
 
   gboolean inbound;
+  gboolean fav;
 
   g_assert_true (CALLS_IS_CALL (mock_call));
   call = CALLS_CALL (mock_call);
@@ -86,6 +87,10 @@ test_cui_call_properties (void)
   calls_call_set_name (call, "Jane Doe");
   g_assert_cmpstr (calls_call_get_name (call), ==, cui_call_get_display_name (cui_call));
   g_assert_cmpstr (cui_call_get_display_name (cui_call), ==, "Jane Doe");
+
+  g_object_get (ui_call, "favourite", &fav, NULL);
+  g_assert_false (fav);
+  g_assert_false (calls_ui_call_data_get_favourite (ui_call));
 }
 
 

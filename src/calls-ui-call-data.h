@@ -40,6 +40,7 @@ CallsUiCallData         *calls_ui_call_data_new               (CallsCall       *
 void          calls_ui_call_data_silence_ring      (CallsUiCallData *self);
 gboolean      calls_ui_call_data_get_silenced      (CallsUiCallData *self);
 gboolean      calls_ui_call_data_get_ui_active     (CallsUiCallData *self);
+gboolean      calls_ui_call_data_get_favourite     (CallsUiCallData *self);
 CallsCallType calls_ui_call_data_get_call_type     (CallsUiCallData *self);
 const char   *calls_ui_call_data_get_origin_id     (CallsUiCallData *self);
 char         *calls_ui_call_data_dup_origin_name   (CallsUiCallData *self);

@@ -45,6 +45,7 @@ enum {
   PROP_ACTIVE_TIME,
   PROP_SILENCED,
   PROP_UI_ACTIVE,
+  PROP_FAVOURITE,
   PROP_LAST_PROP
 };
 
@@ -342,6 +343,15 @@ on_notify_encrypted (CallsUiCallData *self)
 
 
 static void
+on_notify_favourite (CallsUiCallData *self)
+{
+  g_assert (CALLS_IS_UI_CALL_DATA (self));
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_FAVOURITE]);
+}
+
+
+static void
 set_call_data (CallsUiCallData *self,
                CallsCall       *call)
 {
@@ -389,6 +399,11 @@ set_call_data (CallsUiCallData *self,
   g_signal_connect_object (self->best_match,
                            "notify::avatar",
                            G_CALLBACK (on_notify_avatar),
+                           self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->best_match,
+                           "notify::favourite",
+                           G_CALLBACK (on_notify_favourite),
                            self,
                            G_CONNECT_SWAPPED);
 
@@ -534,6 +549,10 @@ calls_ui_call_data_get_property (GObject    *object,
     g_value_set_boolean (value, calls_ui_call_data_get_ui_active (self));
     break;
 
+  case PROP_FAVOURITE:
+    g_value_set_boolean (value, calls_ui_call_data_get_favourite (self));
+    break;
+
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     break;
@@ -626,6 +645,15 @@ calls_ui_call_data_class_init (CallsUiCallDataClass *klass)
                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   g_object_class_install_property (object_class, PROP_UI_ACTIVE, props[PROP_UI_ACTIVE]);
+
+  props[PROP_FAVOURITE] =
+    g_param_spec_boolean ("favourite",
+                          "Favourite",
+                          "Whether the contact is a favourite",
+                          FALSE,
+                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  g_object_class_install_property (object_class, PROP_FAVOURITE, props[PROP_FAVOURITE]);
 
   g_object_class_override_property (object_class, PROP_ID, "id");
   props[PROP_ID] = g_object_class_find_property (object_class, "id");
@@ -725,6 +753,23 @@ calls_ui_call_data_get_ui_active (CallsUiCallData *self)
   g_return_val_if_fail (CALLS_UI_CALL_DATA (self), FALSE);
 
   return self->ui_active;
+}
+
+/**
+ * calls_ui_call_data_get_favourite:
+ * @self: a #CallsUiCallData
+ *
+ * Returns: %TRUE if the call is from a favourite contact, %FALSE otherwise
+ */
+gboolean
+calls_ui_call_data_get_favourite (CallsUiCallData *self)
+{
+  g_return_val_if_fail (CALLS_IS_UI_CALL_DATA (self), FALSE);
+
+  if (!self->best_match)
+    return FALSE;
+
+  return calls_best_match_is_favourite (self->best_match);
 }
 
 /**
