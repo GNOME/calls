@@ -83,6 +83,7 @@ calls_sip_util_pt_is_dynamic_mapping (int pt)
  * @own_ip: IP to set in the connection line (Should eventually come from the ICE stack)
  * @rtp_port: Port to use for RTP (Should eventually come from the ICE stack)
  * @rtcp_port: Port to use for RTCP (Should eventually come from the ICE stack)
+ * @dtmf_pt: Payload type to use for DTMF. Must be between 96 and 127. Otherwise ignored.
  * @crypto_attributes: A #GList of #calls_srtp_crypto_attribute
  * @codecs: A #GList of #MediaCodecInfo
  *
@@ -93,6 +94,7 @@ char *
 calls_sip_util_get_sdp (const char *own_ip,
                         int         rtp_port,
                         int         rtcp_port,
+                        int         dtmf_pt,
                         GList      *crypto_attributes,
                         GList      *codecs)
 {
@@ -125,6 +127,12 @@ calls_sip_util_get_sdp (const char *own_ip,
                             codec->name,
                             codec->clock_rate,
                             "\r\n");
+  }
+
+  if (calls_sip_util_pt_is_dynamic_mapping (dtmf_pt)) {
+    g_string_append_printf (media_line, " %d", dtmf_pt);
+    g_string_append_printf (attribute_lines, "a=rtpmap:%u telephone-event/8000\r\n", dtmf_pt);
+    g_string_append_printf (attribute_lines, "a=fmtp:%u 0-15\r\n", dtmf_pt);
   }
 
   for (node = crypto_attributes; node != NULL; node = node->next) {
@@ -161,7 +169,7 @@ done:
  * Returns: (transfer container): A #GList of codecs found in the SDP message
  */
 GList *
-calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media)
+calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media, int *dtmf_pt)
 {
   GList *codecs = NULL;
   sdp_rtpmap_t *rtpmap = NULL;
@@ -175,8 +183,12 @@ calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media)
 
   for (rtpmap = sdp_media->m_rtpmaps; rtpmap != NULL; rtpmap = rtpmap->rm_next) {
     MediaCodecInfo *codec = media_codec_by_payload_id (rtpmap->rm_pt);
+
     if (codec)
       codecs = g_list_append (codecs, codec);
+
+    if (dtmf_pt && g_ascii_strcasecmp (rtpmap->rm_encoding, "telephone-event") == 0)
+      *dtmf_pt = rtpmap->rm_pt;
   }
 
   if (sdp_media->m_next != NULL)

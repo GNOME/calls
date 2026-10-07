@@ -314,6 +314,7 @@ add_call (CallsSipOrigin *self,
     local_sdp = calls_sip_util_get_sdp (self->own_ip,
                                         rtp_port,
                                         rtcp_port,
+                                        CALLS_SIP_DEFAULT_DTMF_PT,
                                         crypto_attributes,
                                         codecs);
 
@@ -616,7 +617,7 @@ sip_i_state (int              status,
 
   if (r_sdp) {
     g_autoptr (CallsSdpCryptoContext) ctx = NULL;
-    g_autoptr (GList) remote_codecs = calls_sip_util_get_codecs_from_sdp (r_sdp->sdp_media);
+    g_autoptr (GList) remote_codecs = NULL;
     g_autoptr (GList) codecs = NULL;
     GList *node;
     GList *preferred_codecs = calls_sip_media_manager_codec_candidates (origin->media_manager);
@@ -624,7 +625,9 @@ sip_i_state (int              status,
     const char *media_ip = NULL;
     int rtp_port;
     int rtcp_port = 0;
+    int dtmf_pt = -1;
 
+    remote_codecs = calls_sip_util_get_codecs_from_sdp (r_sdp->sdp_media, &dtmf_pt);
     for (node = remote_codecs; node != NULL; node = node->next) {
       MediaCodecInfo *codec = node->data;
       if (g_list_find (preferred_codecs, codec)) {
@@ -688,7 +691,7 @@ sip_i_state (int              status,
       return;
     }
 
-    calls_sip_call_set_codecs (call, codecs);
+    calls_sip_call_set_codecs (call, codecs, dtmf_pt);
 
     /* TODO This needs to adapt for the ICE case */
     rtp_port = r_sdp->sdp_media->m_port;

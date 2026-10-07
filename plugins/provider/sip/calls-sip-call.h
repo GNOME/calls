@@ -53,7 +53,8 @@ void                   calls_sip_call_activate_media                    (CallsSi
 void                   calls_sip_call_set_state                         (CallsSipCall  *self,
                                                                          CallsCallState state);
 void                   calls_sip_call_set_codecs                        (CallsSipCall *self,
-                                                                         GList        *codecs);
+                                                                         GList        *codecs,
+                                                                         int           dtmf_pt);
 CallsSdpCryptoContext *calls_sip_call_get_sdp_crypto_context            (CallsSipCall *self);
 
 G_END_DECLS

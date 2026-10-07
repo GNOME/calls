@@ -52,7 +52,7 @@ test_sip_util_get_sdp (void)
   g_debug ("Testing generated SDP messages");
 
   /* PCMA RTP */
-  sdp_message = calls_sip_util_get_sdp (NULL, 40002, 40003, NULL, codecs);
+  sdp_message = calls_sip_util_get_sdp (NULL, 40002, 40003, -1, NULL, codecs);
 
   g_assert_true (sdp_message);
   g_assert_true (find_string_in_sdp_message (sdp_message,
@@ -67,20 +67,37 @@ test_sip_util_get_sdp (void)
   g_debug ("PCMA RTP test OK");
 
   /* PCMA SRTP */
-  sdp_message = calls_sip_util_get_sdp (NULL, 42002, 42003, crypto_attributes, codecs);
+  sdp_message = calls_sip_util_get_sdp (NULL, 42002, 42003, -1, crypto_attributes, codecs);
   g_assert_true (sdp_message);
   g_assert_true (find_string_in_sdp_message (sdp_message,
                                              "m=audio 42002 RTP/SAVP 8"));
 
-  g_clear_pointer (&codecs, g_list_free);
   g_free (sdp_message);
 
   g_debug ("PCMA SRTP test OK");
 
+  /* PCMA + DTMF RTP */
+  sdp_message = calls_sip_util_get_sdp (NULL, 40002, 40003, 96, NULL, codecs);
+
+  g_assert_true (sdp_message);
+  g_assert_true (find_string_in_sdp_message (sdp_message,
+                                             "m=audio 40002 RTP/AVP 8 96"));
+  g_assert_true (find_string_in_sdp_message (sdp_message,
+                                             "a=rtpmap:8 PCMA/8000"));
+  g_assert_true (find_string_in_sdp_message (sdp_message,
+                                             "a=rtpmap:96 telephone-event/8000"));
+  g_assert_true (find_string_in_sdp_message (sdp_message,
+                                             "a=fmtp:96 0-15"));
+
+  g_clear_pointer (&codecs, g_list_free);
+  g_free (sdp_message);
+
+  g_debug ("PCMA + DTMF RTP test OK");
+
   /* G722 RTP */
   codecs = g_list_append (NULL, media_codec_by_name ("G722"));
 
-  sdp_message = calls_sip_util_get_sdp (NULL, 42042, 55543, NULL, codecs);
+  sdp_message = calls_sip_util_get_sdp (NULL, 42042, 55543, -1, NULL, codecs);
 
   g_assert_true (sdp_message);
   g_assert_true (find_string_in_sdp_message (sdp_message,
@@ -100,7 +117,7 @@ test_sip_util_get_sdp (void)
   codecs = g_list_append (codecs, media_codec_by_name ("PCMU"));
   codecs = g_list_append (codecs, media_codec_by_name ("PCMA"));
 
-  sdp_message = calls_sip_util_get_sdp (NULL, 33340, 33341, NULL, codecs);
+  sdp_message = calls_sip_util_get_sdp (NULL, 33340, 33341, -1, NULL, codecs);
 
   g_assert_true (sdp_message);
   g_assert_true (find_string_in_sdp_message (sdp_message,
@@ -123,7 +140,7 @@ test_sip_util_get_sdp (void)
   codecs = g_list_append (codecs, media_codec_by_name ("G722"));
   codecs = g_list_append (codecs, media_codec_by_name ("PCMU"));
 
-  sdp_message = calls_sip_util_get_sdp (NULL, 18098, 18099, crypto_attributes, codecs);
+  sdp_message = calls_sip_util_get_sdp (NULL, 18098, 18099, -1, crypto_attributes, codecs);
 
   g_assert_true (sdp_message);
   g_assert_true (find_string_in_sdp_message (sdp_message,
@@ -137,7 +154,7 @@ test_sip_util_get_sdp (void)
   /* no codecs */
   g_test_expect_message ("CallsSipUtil", G_LOG_LEVEL_WARNING,
                          "No supported codecs found. Can't build meaningful SDP message");
-  sdp_message = calls_sip_util_get_sdp (NULL, 25048, 25049, NULL, NULL);
+  sdp_message = calls_sip_util_get_sdp (NULL, 25048, 25049, -1, NULL, NULL);
 
   g_test_assert_expected_messages ();
   g_assert_true (sdp_message);

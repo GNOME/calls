@@ -74,6 +74,7 @@ struct _CallsSipCall {
 
   nua_handle_t          *nh;
   GList                 *codecs;
+  int                    dtmf_pt;
 
   CallsSdpCryptoContext *sdp_crypto_context;
   SipMediaEncryption     media_encryption;
@@ -140,6 +141,7 @@ calls_sip_call_answer (CallsCall *call)
   local_sdp = calls_sip_util_get_sdp (self->ip,
                                       rtp_port,
                                       rtcp_port,
+                                      self->dtmf_pt,
                                       local_crypto,
                                       self->codecs);
 
@@ -411,8 +413,9 @@ calls_sip_call_activate_media (CallsSipCall *self,
         CALLS_MEDIA_PIPELINE_STATE_NEED_CODEC) {
       MediaCodecInfo *codec = (MediaCodecInfo *) self->codecs->data;
 
-      g_debug ("Setting codec '%s' for pipeline", codec->name);
+      g_debug ("Setting codec '%s' for pipeline (DTMF %d)", codec->name, self->dtmf_pt);
       calls_sip_media_pipeline_set_codec (self->pipeline, codec);
+      calls_sip_media_pipeline_set_dtmf_pt (self->pipeline, self->dtmf_pt);
     }
 
     calls_sip_media_pipeline_start (self->pipeline);
@@ -452,13 +455,15 @@ calls_sip_call_new (const char            *id,
  */
 void
 calls_sip_call_set_codecs (CallsSipCall *self,
-                           GList        *codecs)
+                           GList        *codecs,
+                           int           dtmf_pt)
 {
   g_return_if_fail (CALLS_IS_SIP_CALL (self));
   g_return_if_fail (codecs);
 
   g_list_free (self->codecs);
   self->codecs = g_list_copy (codecs);
+  self->dtmf_pt = dtmf_pt;
 }
 
 /**

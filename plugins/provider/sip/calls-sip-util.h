@@ -24,6 +24,7 @@ typedef struct {
   CallsSipContext *context;
 } CallsSipHandles;
 
+#define CALLS_SIP_DEFAULT_DTMF_PT 101
 
 /**
  * SipEngineState:
@@ -61,6 +62,7 @@ gboolean    calls_sip_util_pt_is_dynamic_mapping (int pt);
 char       *calls_sip_util_get_sdp               (const char *own_ip,
                                                   int         rtp_port,
                                                   int         rtcp_port,
+                                                  int         dtmf_pt,
                                                   GList      *crypto_attributes,
                                                   GList      *codecs);
-GList      *calls_sip_util_get_codecs_from_sdp   (sdp_media_t *sdp_media);
+GList      *calls_sip_util_get_codecs_from_sdp   (sdp_media_t *sdp_media, int *dtmf_pt);
