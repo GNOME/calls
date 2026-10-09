@@ -131,9 +131,13 @@ struct _CallsSipMediaPipeline {
   GstElement                  *payloader;
   GstElement                  *encoder;
 
+  GstElement                  *audio_mixer;
   GstElement                  *audio_sink;
   GstElement                  *depayloader;
   GstElement                  *decoder;
+
+  /* DTMF */
+  GstElement                  *rtpdtmfdepay;
 
   /* SRTP */
   gboolean                     use_srtp;
@@ -246,6 +250,7 @@ on_pad_added (GstElement *rtpbin,
   CallsSipMediaPipeline *self = CALLS_SIP_MEDIA_PIPELINE (userdata);
   g_autoptr (GstCaps) caps = NULL;
   g_autoptr (GstPad) sinkpad = NULL;
+  gboolean is_dtmf = FALSE;
 
   g_debug ("pad added: %s", GST_PAD_NAME (pad));
 
@@ -256,15 +261,25 @@ on_pad_added (GstElement *rtpbin,
   for (guint i = 0; i < gst_caps_get_size (caps); i++) {
     GstStructure *structure = gst_caps_get_structure (caps, i);
     g_autofree char *struct_string = gst_structure_to_string (structure);
+    const char *encoding;
 
     g_debug ("%s struct[%u]=%s", GST_PAD_NAME (pad), i, struct_string);
+
+    encoding = gst_structure_get_string (structure, "encoding-name");
+    if (g_ascii_strcasecmp (encoding, "TELEPHONE-EVENT") == 0)
+      is_dtmf = TRUE;
   }
 
-  sinkpad = gst_element_get_static_pad (self->depayloader, "sink");
-  g_debug ("linking to %s", GST_PAD_NAME (sinkpad));
+  if (is_dtmf)
+    sinkpad = gst_element_get_static_pad (self->rtpdtmfdepay, "sink");
+  else
+    sinkpad = gst_element_get_static_pad (self->depayloader, "sink");
+
+  g_debug ("linking %s to %s", GST_PAD_NAME (pad), GST_PAD_NAME (sinkpad));
 
   if (gst_pad_link (pad, sinkpad) != GST_PAD_LINK_OK)
-    g_warning ("Failed to link rtpbin to depayloader");
+    g_warning ("Failed to link rtpbin to %s depayloader",
+               is_dtmf ? "DTMF" : "audio");
 }
 
 
@@ -611,10 +626,16 @@ pipeline_init (CallsSipMediaPipeline *self,
 
   }
 
+  MAKE_ELEMENT (audio_mixer, "audiomixer", "audiomixer");
 
   /* rtpbin */
   MAKE_ELEMENT (rtpbin, "rtpbin", "rtpbin");
   g_signal_connect (self->rtpbin, "request-pt-map", G_CALLBACK (on_request_pt_map), self);
+
+  /* DTMF */
+  MAKE_ELEMENT (rtpdtmfdepay, "rtpdtmfdepay", "rtpdtmfdepay");
+  /* limit duration of runaway DTMF events */
+  g_object_set (self->rtpdtmfdepay, "max-duration", 1000, NULL);
 
   /* srtp elements */
   MAKE_ELEMENT (srtpdec, "srtpdec", "srtpdec");
@@ -687,13 +708,13 @@ pipeline_init (CallsSipMediaPipeline *self,
                           self->rtcp_sink, "host",
                           G_BINDING_BIDIRECTIONAL);
 
-
   /* Add all elements to the pipeline */
   gst_bin_add_many (GST_BIN (self->pipeline),
-                    self->audio_src, self->audio_sink,
+                    self->audio_mixer, self->audio_src, self->audio_sink,
                     self->rtpbin,
                     self->rtp_src, self->rtp_sink,
                     self->rtcp_src, self->rtcp_sink,
+                    self->rtpdtmfdepay,
                     NULL);
 
   /* Setup bus watch */
@@ -715,6 +736,25 @@ pipeline_link_elements (CallsSipMediaPipeline *self,
   g_autoptr (GstPad) sinkpad = NULL;
 
   g_assert (CALLS_IS_SIP_MEDIA_PIPELINE (self));
+
+  if (!gst_element_link (self->audio_mixer, self->audio_sink)) {
+    g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+                         "Failed to link audio mixer to audio sink");
+    return FALSE;
+  }
+
+  srcpad = gst_element_get_static_pad (self->rtpdtmfdepay, "src");
+  sinkpad = gst_element_request_pad_simple (self->audio_mixer, "sink_%u");
+  g_object_set (sinkpad, "volume", 0.4, NULL);
+
+  if (!gst_element_link (self->rtpdtmfdepay, self->audio_mixer)) {
+    g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+                         "Failed to link DTMF depayloader to audio mixer");
+    return FALSE;
+  }
+
+  gst_object_unref (srcpad);
+  gst_object_unref (sinkpad);
 
   /* link to payloader */
 
@@ -813,9 +853,9 @@ pipeline_setup_codecs (CallsSipMediaPipeline *self,
     return FALSE;
   }
 
-  if (!gst_element_link_many (self->depayloader, self->decoder, self->audio_sink, NULL)) {
+  if (!gst_element_link_many (self->depayloader, self->decoder, self->audio_mixer, NULL)) {
     g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                         "Failed to link depayloader decoder and audiosink");
+                         "Failed to link depayloader decoder and audiomixer");
     return FALSE;
   }
 
