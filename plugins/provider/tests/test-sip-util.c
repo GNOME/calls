@@ -31,6 +31,26 @@ find_string_in_sdp_message (const char *sdp,
   return found;
 }
 
+struct dtmf_test {
+  char c;
+  int number;
+};
+
+static void
+test_sip_util_dtmf_numbers (void)
+{
+  struct dtmf_test tests[] = {
+    {'0', 0}, {'1', 1}, {'2', 2}, {'3', 3}, {'4', 4},
+    {'5', 5}, {'6', 6}, {'7', 7}, {'8', 8}, {'9', 9},
+    {'*', 10}, {'#', 11},
+    {'A', 12}, {'B', 13}, {'C', 14}, {'D', 15},
+    {'a', 12}, {'b', 13}, {'c', 14}, {'d', 15},
+  };
+
+  for (guint i = 0; i < G_N_ELEMENTS (tests); i++) {
+    g_assert_cmpint (calls_sip_util_char_to_dtmf_event_no (tests[i].c), ==, tests[i].number);
+  }
+}
 
 static void
 test_sip_util_get_sdp (void)
@@ -177,6 +197,7 @@ main (int   argc,
   g_test_init (&argc, &argv, NULL);
 
   g_test_add_func ("/Calls/sip-util/get_sdp", test_sip_util_get_sdp);
+  g_test_add_func ("/Calls/sip-util/dtmf_number", test_sip_util_dtmf_numbers);
 
   return g_test_run ();
 }

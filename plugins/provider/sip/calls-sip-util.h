@@ -58,6 +58,7 @@ gboolean    calls_sip_util_check_ipv6            (const char *host);
 const char *calls_sip_util_get_protocol_prefix   (const char *protocol);
 gboolean    calls_sip_util_protocol_is_valid     (const char *protocol);
 gboolean    calls_sip_util_pt_is_dynamic_mapping (int pt);
+int         calls_sip_util_char_to_dtmf_event_no (const char c);
 
 char       *calls_sip_util_get_sdp               (const char *own_ip,
                                                   int         rtp_port,

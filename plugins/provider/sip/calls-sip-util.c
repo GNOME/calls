@@ -203,3 +203,24 @@ calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media, int *dtmf_pt)
 
   return codecs;
 }
+
+
+int
+calls_sip_util_char_to_dtmf_event_no (const char c)
+{
+  /* see RFC 4733, section 3.2 */
+  if (c >= '0' && c <= '9')
+    return (int)c - (int)'0';
+
+  if (c >= 'A' && c <= 'D')
+    return (int)c - (int)'A' + 12;
+  if (c >= 'a' && c <= 'd')
+    return (int)c - (int)'a' + 12;
+
+  if (c == '*')
+    return 10;
+  if (c == '#')
+    return 11;
+
+  return -1;
+}
