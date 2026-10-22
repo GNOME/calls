@@ -8,6 +8,7 @@
 #pragma once
 
 #include <glib.h>
+#include <gst/gst.h>
 
 /*
  * For more information
@@ -30,6 +31,5 @@ typedef struct {
 gboolean        media_codec_available_in_gst (MediaCodecInfo *codec);
 MediaCodecInfo *media_codec_by_name (const char *name);
 MediaCodecInfo *media_codec_by_payload_id (uint payload_id);
-gchar          *media_codec_get_gst_capabilities (MediaCodecInfo *codec,
-                                                  gboolean        use_srtp);
+GstStructure   *media_codec_get_gst_structure (MediaCodecInfo *codec, gboolean use_srtp);
 GList          *media_codecs_get_candidates (void);

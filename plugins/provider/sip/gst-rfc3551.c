@@ -86,7 +86,7 @@ media_codec_by_payload_id (guint payload_id)
   return NULL;
 }
 
-/* media_codec_get_gst_capabilities:
+/* media_codec_get_gst_structure:
  *
  * @codec: A #MediaCodecInfo
  * @use_srtp: Whether to use SRTP
@@ -94,16 +94,16 @@ media_codec_by_payload_id (guint payload_id)
  * Returns: (transfer full): The capability string describing GstCaps.
  * Used for the RTP source element.
  */
-gchar *
-media_codec_get_gst_capabilities (MediaCodecInfo *codec,
-                                  gboolean        use_srtp)
+GstStructure *
+media_codec_get_gst_structure (MediaCodecInfo *codec,
+                               gboolean        use_srtp)
 {
-  return g_strdup_printf ("application/%s,media=(string)audio,clock-rate=(int)%u"
-                          ",encoding-name=(string)%s,payload=(int)%u",
-                          use_srtp ? "x-srtp" : "x-rtp",
-                          codec->clock_rate,
-                          codec->name,
-                          codec->payload_id);
+  return gst_structure_new (use_srtp ? "application/x-srtp" : "application/x-rtp",
+                            "media", G_TYPE_STRING, "audio",
+                            "clock-rate", G_TYPE_INT, codec->clock_rate,
+                            "encoding-name", G_TYPE_STRING, codec->name,
+                            //"payload", G_TYPE_INT, codec->payload_id,
+                            NULL);
 }
 
 /* media_codecs_get_candidates:

@@ -503,6 +503,29 @@ setup_socket_reuse (CallsSipMediaPipeline *self,
 }
 
 
+static GstCaps *
+on_request_pt_map (GstElement *object,
+                   guint       session,
+                   guint       pt,
+                   gpointer    user_data)
+{
+  CallsSipMediaPipeline *self = CALLS_SIP_MEDIA_PIPELINE (user_data);
+  GstStructure *structure = NULL;
+
+  g_debug ("request pt map for %u", pt);
+
+  if (pt == self->codec->payload_id)
+    structure = media_codec_get_gst_structure (self->codec, self->use_srtp);
+
+  if (!structure) {
+    g_warning ("Could not find codec or DTMF for payload type %u", pt);
+    return NULL;
+  }
+
+  return gst_caps_new_full (structure, NULL);
+}
+
+
 static gboolean
 pipeline_init (CallsSipMediaPipeline *self,
                GError               **error)
@@ -568,6 +591,7 @@ pipeline_init (CallsSipMediaPipeline *self,
 
   /* rtpbin */
   MAKE_ELEMENT (rtpbin, "rtpbin", "rtpbin");
+  g_signal_connect (self->rtpbin, "request-pt-map", G_CALLBACK (on_request_pt_map), self);
 
   /* srtp elements */
   MAKE_ELEMENT (srtpdec, "srtpdec", "srtpdec");
@@ -773,12 +797,8 @@ pipeline_setup_codecs (CallsSipMediaPipeline *self,
   }
 
   /* UDP src capabilities */
-  caps_string = media_codec_get_gst_capabilities (codec, self->use_srtp);
-  g_debug ("Capabilities:\n%s", caps_string);
+  caps = gst_caps_from_string (self->use_srtp ? "application/x-srtp" : "application/x-rtp");
 
-  caps = gst_caps_from_string (caps_string);
-
-  /* set udp sinks and sources for RTP and RTCP */
   g_object_set (self->rtp_src,
                 "caps", caps,
                 NULL);
