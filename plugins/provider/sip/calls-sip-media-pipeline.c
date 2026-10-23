@@ -237,17 +237,30 @@ check_element_maps (CallsSipMediaPipeline *self)
 /* rtpbin adds a pad once the payload is verified */
 static void
 on_pad_added (GstElement *rtpbin,
-              GstPad     *srcpad,
-              GstElement *depayloader)
+              GstPad     *pad,
+              gpointer    userdata)
 {
+  CallsSipMediaPipeline *self = CALLS_SIP_MEDIA_PIPELINE (userdata);
+  g_autoptr (GstCaps) caps = NULL;
   g_autoptr (GstPad) sinkpad = NULL;
 
-  g_debug ("pad added: %s", GST_PAD_NAME (srcpad));
+  g_debug ("pad added: %s", GST_PAD_NAME (pad));
 
-  sinkpad = gst_element_get_static_pad (depayloader, "sink");
+  caps = gst_pad_get_current_caps (pad);
+  if (!caps)
+    caps = gst_pad_query_caps (pad, NULL);
+
+  for (guint i = 0; i < gst_caps_get_size (caps); i++) {
+    GstStructure *structure = gst_caps_get_structure (caps, i);
+    g_autofree char *struct_string = gst_structure_to_string (structure);
+
+    g_debug ("%s struct[%u]=%s", GST_PAD_NAME (pad), i, struct_string);
+  }
+
+  sinkpad = gst_element_get_static_pad (self->depayloader, "sink");
   g_debug ("linking to %s", GST_PAD_NAME (sinkpad));
 
-  if (gst_pad_link (srcpad, sinkpad) != GST_PAD_LINK_OK)
+  if (gst_pad_link (pad, sinkpad) != GST_PAD_LINK_OK)
     g_warning ("Failed to link rtpbin to depayloader");
 }
 
@@ -750,7 +763,7 @@ pipeline_link_elements (CallsSipMediaPipeline *self,
   }
 
   /* can only link to depayloader after RTP payload has been verified */
-  g_signal_connect (self->rtpbin, "pad-added", G_CALLBACK (on_pad_added), self->depayloader);
+  g_signal_connect (self->rtpbin, "pad-added", G_CALLBACK (on_pad_added), self);
 
   /* request-encoder and request-decoder signals have been emitted after linking pads from rtpbin */
   g_clear_signal_handler (&self->request_rtpbin_rtp_decoder_id, self->rtpbin);
