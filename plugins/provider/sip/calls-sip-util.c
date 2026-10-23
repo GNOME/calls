@@ -73,6 +73,12 @@ calls_sip_util_protocol_is_valid (const char *protocol)
          g_strcmp0 (protocol, "TLS") == 0;
 }
 
+gboolean
+calls_sip_util_pt_is_dynamic_mapping (int pt)
+{
+  return pt >= 96 && pt <= 127;
+}
+
 /* calls_sip_util_get_sdp:
  * @own_ip: IP to set in the connection line (Should eventually come from the ICE stack)
  * @rtp_port: Port to use for RTP (Should eventually come from the ICE stack)

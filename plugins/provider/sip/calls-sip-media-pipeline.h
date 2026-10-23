@@ -52,6 +52,8 @@ G_DECLARE_FINAL_TYPE (CallsSipMediaPipeline, calls_sip_media_pipeline, CALLS, SI
 CallsSipMediaPipeline*  calls_sip_media_pipeline_new              (MediaCodecInfo *codec);
 void                    calls_sip_media_pipeline_set_codec        (CallsSipMediaPipeline *self,
                                                                    MediaCodecInfo        *info);
+void                    calls_sip_media_pipeline_set_dtmf_pt      (CallsSipMediaPipeline *self,
+                                                                   int                    dtmf_pt);
 void                    calls_sip_media_pipeline_set_crypto       (CallsSipMediaPipeline *self,
                                                                    calls_srtp_crypto_attribute *crypto_own,
                                                                    calls_srtp_crypto_attribute *crypto_theirs);

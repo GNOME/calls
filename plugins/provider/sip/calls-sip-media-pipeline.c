@@ -13,6 +13,7 @@
 #include "calls-media-pipeline-enums.h"
 #include "calls-sip-media-pipeline.h"
 #include "calls-srtp-utils.h"
+#include "calls-sip-util.h"
 #include "calls-util.h"
 
 #include <gst/gst.h>
@@ -81,6 +82,7 @@
 enum {
   PROP_0,
   PROP_CODEC,
+  PROP_DTMF_PT,
   PROP_REMOTE,
   PROP_RPORT_RTP,
   PROP_RPORT_RTCP,
@@ -102,6 +104,7 @@ struct _CallsSipMediaPipeline {
   GObject                      parent;
 
   MediaCodecInfo              *codec;
+  int                          dtmf_pt;
   gboolean                     debug;
   char                        *dot_data_dump_dir;
 
@@ -529,6 +532,13 @@ on_request_pt_map (GstElement *object,
 
   if (pt == self->codec->payload_id)
     structure = media_codec_get_gst_structure (self->codec, self->use_srtp);
+  else if (pt == self->dtmf_pt)
+    structure = gst_structure_new (self->use_srtp ? "application/x-srtp" : "application/x-rtp",
+                                   "media", G_TYPE_STRING, "audio",
+                                   "clock-rate", G_TYPE_INT, 8000,
+                                   "encoding-name", G_TYPE_STRING, "TELEPHONE-EVENT",
+                                   "payload", G_TYPE_INT, pt,
+                                   NULL);
 
   if (!structure) {
     g_warning ("Could not find codec or DTMF for payload type %u", pt);
@@ -833,6 +843,10 @@ calls_sip_media_pipeline_get_property (GObject    *object,
     g_value_set_pointer (value, self->codec);
     break;
 
+  case PROP_DTMF_PT:
+    g_value_set_int (value, self->dtmf_pt);
+    break;
+
   case PROP_REMOTE:
     g_value_set_string (value, self->remote);
     break;
@@ -871,6 +885,10 @@ calls_sip_media_pipeline_set_property (GObject      *object,
   switch (property_id) {
   case PROP_CODEC:
     calls_sip_media_pipeline_set_codec (self, g_value_get_pointer (value));
+    break;
+
+  case PROP_DTMF_PT:
+    calls_sip_media_pipeline_set_dtmf_pt (self, g_value_get_int (value));
     break;
 
   case PROP_REMOTE:
@@ -949,6 +967,10 @@ calls_sip_media_pipeline_class_init (CallsSipMediaPipelineClass *klass)
   /* Maybe we want to turn Codec into a GObject later */
   props[PROP_CODEC] = g_param_spec_pointer ("codec", "", "",
                                             G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  props[PROP_DTMF_PT] = g_param_spec_int ("dtmf-pt", "", "",
+                                          -1, 127, -1,
+                                          G_PARAM_CONSTRUCT | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   props[PROP_REMOTE] = g_param_spec_string ("remote", "", "",
                                             NULL,
@@ -1137,6 +1159,26 @@ calls_sip_media_pipeline_set_codec (CallsSipMediaPipeline *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CODEC]);
 
   set_state (self, CALLS_MEDIA_PIPELINE_STATE_READY);
+}
+
+
+void
+calls_sip_media_pipeline_set_dtmf_pt (CallsSipMediaPipeline *self,
+                                      int                    dtmf_pt)
+{
+  g_return_if_fail (CALLS_IS_SIP_MEDIA_PIPELINE (self));
+
+  if (self->dtmf_pt == dtmf_pt)
+    return;
+
+  /* Only accept PT in the range [96, 127] */
+  if (calls_sip_util_pt_is_dynamic_mapping (dtmf_pt)) {
+    g_debug ("DTMF payload type set to %d", dtmf_pt);
+    self->dtmf_pt = dtmf_pt;
+  } else {
+    g_debug ("DTMF payload type %d invalid, disabling", dtmf_pt);
+    self->dtmf_pt = -1;
+  }
 }
 
 
