@@ -878,6 +878,9 @@ pipeline_setup_codecs (CallsSipMediaPipeline *self,
   MAKE_ELEMENT (encoder, codec->gst_encoder_name, "encoder");
   MAKE_ELEMENT (payloader, codec->gst_payloader_name, "audio payloader");
 
+  /* Helps choosing the right caps (with a fixed clock-rate) when negotiating with the mux */
+  g_object_set (self->payloader, "pt", codec->payload_id, NULL);
+
   gst_bin_add_many (GST_BIN (self->pipeline),
                     self->depayloader, self->decoder,
                     self->payloader, self->encoder,
