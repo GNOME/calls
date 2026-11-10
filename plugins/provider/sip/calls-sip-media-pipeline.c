@@ -140,6 +140,7 @@ struct _CallsSipMediaPipeline {
   GstElement                  *rtpdtmfdepay;
   GstElement                  *dtmfsrc; /* local playback */
   GstElement                  *rtpmux;
+  GstElement                  *rtpdtmfsrc;
 
 
   /* SRTP */
@@ -648,6 +649,7 @@ pipeline_init (CallsSipMediaPipeline *self,
 
   MAKE_ELEMENT (dtmfsrc, "dtmfsrc", "dtmfsrc");
   MAKE_ELEMENT (rtpmux, "rtpdtmfmux", "rtpmux");
+  MAKE_ELEMENT (rtpdtmfsrc, "rtpdtmfsrc", "rtpdtmfsrc");
 
   /* srtp elements */
   MAKE_ELEMENT (srtpdec, "srtpdec", "srtpdec");
@@ -726,7 +728,7 @@ pipeline_init (CallsSipMediaPipeline *self,
                     self->rtpbin,
                     self->rtp_src, self->rtp_sink,
                     self->rtcp_src, self->rtcp_sink,
-                    self->rtpmux,
+                    self->rtpmux, self->rtpdtmfsrc,
                     self->rtpdtmfdepay, self->dtmfsrc,
                     NULL);
 
@@ -799,6 +801,17 @@ pipeline_link_elements (CallsSipMediaPipeline *self,
   if (gst_pad_link (srcpad, sinkpad) != GST_PAD_LINK_OK) {
     g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                          "Failed to link payloader to rtpmux");
+    return FALSE;
+  }
+
+  gst_object_unref (srcpad);
+  gst_object_unref (sinkpad);
+
+  srcpad = gst_element_get_static_pad (self->rtpdtmfsrc, "src");
+  sinkpad = gst_element_request_pad_simple (self->rtpmux, "priority_sink_0");
+  if (gst_pad_link (srcpad, sinkpad) != GST_PAD_LINK_OK) {
+    g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+                         "Failed to link rtpdtmfsrc to rtpmux");
     return FALSE;
   }
 
@@ -1252,6 +1265,7 @@ calls_sip_media_pipeline_set_dtmf_pt (CallsSipMediaPipeline *self,
 
   /* Only accept PT in the range [96, 127] */
   if (calls_sip_util_pt_is_dynamic_mapping (dtmf_pt)) {
+    g_object_set (self->rtpdtmfsrc, "pt", dtmf_pt, NULL);
     g_debug ("DTMF payload type set to %d", dtmf_pt);
     self->dtmf_pt = dtmf_pt;
   } else {
