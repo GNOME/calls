@@ -68,5 +68,7 @@ void                    calls_sip_media_pipeline_dump_dot_graph   (CallsSipMedia
                                                                    const char            *file_suffix);
 gboolean                calls_sip_media_pipeline_dtmf_playback    (CallsSipMediaPipeline *self,
                                                                    const char             c);
+gboolean                calls_sip_media_pipeline_can_send_dtmf    (CallsSipMediaPipeline *self);
+gboolean                calls_sip_media_pipeline_send_dtmf        (CallsSipMediaPipeline *self, char c);
 
 G_END_DECLS

@@ -1630,4 +1630,54 @@ calls_sip_media_pipeline_dtmf_playback (CallsSipMediaPipeline *self, const char 
 
   return TRUE;
 }
+
+
+gboolean
+calls_sip_media_pipeline_can_send_dtmf (CallsSipMediaPipeline *self)
+{
+  g_return_val_if_fail (CALLS_IS_SIP_MEDIA_PIPELINE (self), FALSE);
+
+  return calls_sip_util_pt_is_dynamic_mapping (self->dtmf_pt);
+}
+
+
+gboolean
+calls_sip_media_pipeline_send_dtmf (CallsSipMediaPipeline *self, char c)
+{
+  DtmfData *data;
+  GstEvent *event;
+  GstStructure *structure;
+  int number;
+
+  g_return_val_if_fail (CALLS_IS_SIP_MEDIA_PIPELINE (self), FALSE);
+
+  if (!calls_sip_media_pipeline_can_send_dtmf (self))
+    return FALSE;
+
+  if (self->state != CALLS_MEDIA_PIPELINE_STATE_PLAYING)
+    return FALSE;
+
+  number = calls_sip_util_char_to_dtmf_event_no (c);
+  if (number < 0 || number > 15)
+    return FALSE;
+
+  structure = gst_structure_new ("dtmf-event",
+                                 "type", G_TYPE_INT, 1,
+                                 "volume", G_TYPE_INT, 10,
+                                 "number", G_TYPE_INT, number,
+                                 "start", G_TYPE_BOOLEAN, TRUE,
+                                 NULL);
+
+  event = gst_event_new_custom (GST_EVENT_CUSTOM_UPSTREAM, structure);
+  /* rtpdtmfsrc is directly upstream of the mux */
+  gst_element_send_event (self->rtpmux, event);
+
+  data = g_new0 (DtmfData, 1);
+  data->element = g_object_ref (self->rtpmux);
+  data->number = number;
+
+  g_timeout_add_once (DTMF_DURATION, on_timeout_dtmf_stop, data);
+
+  return TRUE;
+}
 #undef DTMF_DURATION
