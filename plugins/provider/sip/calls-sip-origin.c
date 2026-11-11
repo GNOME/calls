@@ -1019,6 +1019,10 @@ sip_callback (nua_event_t   event,
     sip_i_info (origin, status, phrase, sip);
     break;
 
+  case nua_r_info:
+    g_debug ("response to INFO: %03d %s", status, phrase);
+    break;
+
   /* Deprecated events */
   case nua_i_active:
     break;

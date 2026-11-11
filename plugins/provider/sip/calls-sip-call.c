@@ -195,6 +195,24 @@ calls_sip_call_hang_up (CallsCall *call)
   }
 }
 
+static void
+calls_sip_call_send_dtmf_tone (CallsCall *call, char c)
+{
+  CallsSipCall *self = CALLS_SIP_CALL (call);
+  g_autofree char *payload = NULL;
+
+  if (calls_sip_media_pipeline_can_send_dtmf (self->pipeline)) {
+    calls_sip_media_pipeline_send_dtmf (self->pipeline, c);
+    return;
+  }
+
+  payload = g_strdup_printf ("Signal=%c\r\nDuration=250\r\n", c);
+  nua_info (self->nh,
+            SIPTAG_CONTENT_TYPE_STR ("application/dtmf-relay"),
+            SIPTAG_PAYLOAD_STR (payload),
+            TAG_END ());
+}
+
 
 static void
 calls_sip_call_set_property (GObject      *object,
@@ -278,6 +296,7 @@ calls_sip_call_class_init (CallsSipCallClass *klass)
 
   call_class->answer = calls_sip_call_answer;
   call_class->hang_up = calls_sip_call_hang_up;
+  call_class->send_dtmf_tone = calls_sip_call_send_dtmf_tone;
 
   props[PROP_CALL_HANDLE] =
     g_param_spec_pointer ("nua-handle",
