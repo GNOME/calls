@@ -66,5 +66,7 @@ int                     calls_sip_media_pipeline_get_rtcp_port    (CallsSipMedia
 CallsMediaPipelineState calls_sip_media_pipeline_get_state        (CallsSipMediaPipeline *self);
 void                    calls_sip_media_pipeline_dump_dot_graph   (CallsSipMediaPipeline *self,
                                                                    const char            *file_suffix);
+gboolean                calls_sip_media_pipeline_dtmf_playback    (CallsSipMediaPipeline *self,
+                                                                   const char             c);
 
 G_END_DECLS

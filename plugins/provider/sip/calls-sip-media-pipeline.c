@@ -138,6 +138,7 @@ struct _CallsSipMediaPipeline {
 
   /* DTMF */
   GstElement                  *rtpdtmfdepay;
+  GstElement                  *dtmfsrc; /* local playback */
 
   /* SRTP */
   gboolean                     use_srtp;
@@ -643,6 +644,8 @@ pipeline_init (CallsSipMediaPipeline *self,
   /* limit duration of runaway DTMF events */
   g_object_set (self->rtpdtmfdepay, "max-duration", 1000, NULL);
 
+  MAKE_ELEMENT (dtmfsrc, "dtmfsrc", "dtmfsrc");
+
   /* srtp elements */
   MAKE_ELEMENT (srtpdec, "srtpdec", "srtpdec");
   g_signal_connect (self->srtpdec,
@@ -720,7 +723,7 @@ pipeline_init (CallsSipMediaPipeline *self,
                     self->rtpbin,
                     self->rtp_src, self->rtp_sink,
                     self->rtcp_src, self->rtcp_sink,
-                    self->rtpdtmfdepay,
+                    self->rtpdtmfdepay, self->dtmfsrc,
                     NULL);
 
   /* Setup bus watch */
@@ -756,6 +759,19 @@ pipeline_link_elements (CallsSipMediaPipeline *self,
   if (!gst_element_link (self->rtpdtmfdepay, self->audio_mixer)) {
     g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
                          "Failed to link DTMF depayloader to audio mixer");
+    return FALSE;
+  }
+
+  gst_object_unref (srcpad);
+  gst_object_unref (sinkpad);
+
+  srcpad = gst_element_get_static_pad (self->dtmfsrc, "src");
+  sinkpad = gst_element_request_pad_simple (self->audio_mixer, "sink_%u");
+  g_object_set (sinkpad, "volume", 0.4, NULL);
+
+    if (!gst_element_link (self->dtmfsrc, self->audio_mixer)) {
+    g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+                         "Failed to link local DTMF source to audio mixer");
     return FALSE;
   }
 
@@ -1520,3 +1536,67 @@ calls_sip_media_pipeline_dump_dot_graph (CallsSipMediaPipeline *self, const char
 
   dump_pipeline_graph_to_path (GST_BIN (self->pipeline), file_path);
 }
+
+typedef struct {
+  GstElement *element;
+  int number;
+} DtmfData;
+
+
+static void
+on_timeout_dtmf_stop (gpointer userdata)
+{
+  DtmfData *dtmf = userdata;
+  GstStructure *structure = gst_structure_new ("dtmf-event",
+                                               "type", G_TYPE_INT, 1,
+                                               "volume", G_TYPE_INT, 10,
+                                               "number", G_TYPE_INT, dtmf->number,
+                                               "start", G_TYPE_BOOLEAN, FALSE,
+                                               NULL);
+  GstEvent *event = gst_event_new_custom (GST_EVENT_CUSTOM_UPSTREAM, structure);
+
+  gst_element_send_event (dtmf->element, event);
+
+  g_object_unref (dtmf->element);
+  g_free (dtmf);
+}
+
+
+#define DTMF_DURATION 250
+gboolean
+calls_sip_media_pipeline_dtmf_playback (CallsSipMediaPipeline *self, const char c)
+{
+  int number;
+  GstEvent *event;
+  GstStructure *structure;
+  DtmfData *data;
+
+  g_return_val_if_fail (CALLS_IS_SIP_MEDIA_PIPELINE (self), FALSE);
+
+  if (self->state != CALLS_MEDIA_PIPELINE_STATE_PLAYING)
+    return FALSE;
+
+  number = calls_sip_util_char_to_dtmf_event_no (c);
+  if (number < 0 || number > 15)
+    return FALSE;
+
+  structure = gst_structure_new ("dtmf-event",
+                                 "type", G_TYPE_INT, 1,
+                                 "volume", G_TYPE_INT, 10,
+                                 "number", G_TYPE_INT, number,
+                                 "start", G_TYPE_BOOLEAN, TRUE,
+                                 NULL);
+
+  event = gst_event_new_custom (GST_EVENT_CUSTOM_UPSTREAM, structure);
+  /* dtmfsrc is directly upstream of the audiomixer */
+  gst_element_send_event (self->audio_mixer, event);
+
+  data = g_new0 (DtmfData, 1);
+  data->element = g_object_ref (self->audio_mixer);
+  data->number = 1;
+
+  g_timeout_add_once (DTMF_DURATION, on_timeout_dtmf_stop, data);
+
+  return TRUE;
+}
+#undef DTMF_DURATION
