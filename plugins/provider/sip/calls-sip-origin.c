@@ -1745,9 +1745,11 @@ calls_sip_origin_init (CallsSipOrigin *self)
 
   if (!sip_test_env || sip_test_env[0] == '\0') {
     CallsNetworkWatch *nw = calls_network_watch_get_default ();
+    /* The watch outlives the origin */
     if (nw)
-      g_signal_connect_swapped (calls_network_watch_get_default (), "network-changed",
-                                G_CALLBACK (recreate_sip), self);
+      g_signal_connect_object (nw, "network-changed",
+                               G_CALLBACK (recreate_sip), self,
+                               G_CONNECT_SWAPPED);
     else
       g_warning ("Network watch unavailable. Unable to detect network changes.");
   }
