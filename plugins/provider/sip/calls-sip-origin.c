@@ -802,18 +802,17 @@ sip_callback (nua_event_t   event,
 
   switch (event) {
   case nua_i_invite:
-    if (sip->sip_from &&
-        sip->sip_from->a_url->url_scheme &&
-        sip->sip_from->a_url->url_user &&
-        sip->sip_from->a_url->url_host)
-      from = g_strconcat (sip->sip_from->a_url->url_scheme, ":",
-                          sip->sip_from->a_url->url_user, "@",
-                          sip->sip_from->a_url->url_host, NULL);
-    else {
+    if (!sip->sip_from ||
+        !sip->sip_from->a_url->url_scheme ||
+        !sip->sip_from->a_url->url_user ||
+        !sip->sip_from->a_url->url_host) {
       nua_respond (nh, 400, NULL, TAG_END ());
       g_warning ("invalid incoming INVITE request");
       break;
     }
+    from = g_strconcat (sip->sip_from->a_url->url_scheme, ":",
+                        sip->sip_from->a_url->url_user, "@",
+                        sip->sip_from->a_url->url_host, NULL);
 
     g_debug ("incoming call INVITE: %03d %s from %s", status, phrase, from);
 
