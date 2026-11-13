@@ -805,7 +805,8 @@ sip_callback (nua_event_t   event,
     if (!sip->sip_from ||
         !sip->sip_from->a_url->url_scheme ||
         !sip->sip_from->a_url->url_user ||
-        !sip->sip_from->a_url->url_host) {
+        !sip->sip_from->a_url->url_host ||
+        !sip->sip_call_id || !sip->sip_call_id->i_id) {
       nua_respond (nh, 400, NULL, TAG_END ());
       g_warning ("invalid incoming INVITE request");
       break;
