@@ -454,7 +454,13 @@ sip_r_invite (int              status,
               sip_t const     *sip,
               tagi_t           tags[])
 {
-  g_debug ("response to outgoing INVITE: %03d %s", status, phrase);
+  if (!sip || !sip->sip_call_id) {
+    g_warning ("response to INVITE without call ID: %03d %s", status, phrase);
+    return;
+  }
+
+  g_debug ("response to outgoing INVITE @ %s: %03d %s",
+           sip->sip_call_id->i_id, status, phrase);
 
   /* TODO call states (see i_state) */
   if (status == 401 || status == 407) {
@@ -815,7 +821,8 @@ sip_callback (nua_event_t   event,
                         sip->sip_from->a_url->url_user, "@",
                         sip->sip_from->a_url->url_host, NULL);
 
-    g_debug ("incoming call INVITE: %03d %s from %s", status, phrase, from);
+    g_debug ("incoming call INVITE @ %s: %03d %s from %s",
+             sip->sip_call_id->i_id, status, phrase, from);
 
     /* reject if there already is a ongoing call */
     if (op->call_handle) {
