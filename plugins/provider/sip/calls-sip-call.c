@@ -479,3 +479,13 @@ calls_sip_call_get_sdp_crypto_context (CallsSipCall *self)
 
   return g_object_ref (self->sdp_crypto_context);
 }
+
+
+void
+calls_sip_call_playback_dtmf (CallsSipCall *self, const char c)
+{
+  g_return_if_fail (CALLS_IS_SIP_CALL (self));
+
+  g_debug ("beep %c", c);
+  calls_sip_media_pipeline_dtmf_playback (self->pipeline, c);
+}

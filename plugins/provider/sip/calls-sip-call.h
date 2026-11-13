@@ -56,5 +56,7 @@ void                   calls_sip_call_set_codecs                        (CallsSi
                                                                          GList        *codecs,
                                                                          int           dtmf_pt);
 CallsSdpCryptoContext *calls_sip_call_get_sdp_crypto_context            (CallsSipCall *self);
+void                   calls_sip_call_playback_dtmf                     (CallsSipCall *self,
+                                                                         const char    c);
 
 G_END_DECLS

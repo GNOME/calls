@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2021-2022 Purism SPC
+ *               2026      Phosh.mobi e.V
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Author: Evangelos Ribeiro Tzaras <devrtz@fortysixandtwo.eu>
@@ -792,6 +793,77 @@ sip_r_get_params (int              status,
 
 
 static void
+sip_i_info (CallsSipOrigin *self,
+            int status,
+            char const *phrase,
+            sip_t const *sip)
+{
+  char dtmf = '\0';
+  const char *content_type = NULL;
+
+  /* required fields, see RFC 2976 section 2.2 */
+  if (!sip->sip_from ||
+      !sip->sip_from->a_url->url_scheme ||
+      !sip->sip_from->a_url->url_user ||
+      !sip->sip_from->a_url->url_host ||
+      !sip->sip_call_id || !sip->sip_call_id->i_id ||
+      (sip->sip_payload && sip->sip_payload->pl_data && /* with a body there must be the content type */
+       (!sip->sip_content_type || !sip->sip_content_type->c_type))) {
+    g_warning ("incoming INFO does not contain all required header fields");
+    return;
+  }
+
+  if (sip->sip_payload && sip->sip_payload->pl_len > 0)
+    content_type = sip->sip_content_type->c_type;
+
+  g_debug ("incoming INFO from %s@%s %03d %s (content-type %s)",
+           sip->sip_from->a_url->url_user, sip->sip_from->a_url->url_host,
+           status, phrase, content_type);
+
+  if (!content_type)
+    return;
+
+  if (g_ascii_strcasecmp (content_type, "application/dtmf-relay") == 0) {
+    g_autofree char *body = g_strndup (sip->sip_payload->pl_data, sip->sip_payload->pl_len);
+    g_auto (GStrv) payload = g_strsplit (body, "\r\n", -1);
+    guint payload_len = g_strv_length (payload);
+
+    for (guint i = 0; i < payload_len; i++) {
+      char *value;
+
+      if (!g_str_has_prefix (payload[i], "Signal=") &&
+          !g_str_has_prefix (payload[i], "signal="))
+        continue;
+
+      value = g_strstr_len (payload[i], -1, "=");
+      if (strlen (value) != 2) {
+        g_warning ("Expected only a single character after '=' in %s", payload[i]);
+        return;
+      }
+
+      dtmf = *(++value);
+      break;
+    }
+  } else if (g_ascii_strcasecmp (content_type, "application/dtmf") == 0) {
+    if (sip->sip_payload->pl_len != 1) {
+      g_warning ("Expected a single byte payload, but the length is %u",
+                 sip->sip_payload->pl_len);
+      return;
+    }
+    dtmf = *sip->sip_payload->pl_data;
+  }
+
+  if (dtmf != '\0') {
+    CallsSipCall *call = self->calls->data; /* TODO handle multiple calls */ ;
+
+    g_assert (CALLS_IS_SIP_CALL (call));
+
+    calls_sip_call_playback_dtmf (call, dtmf);
+  }
+}
+
+
+static void
 sip_callback (nua_event_t   event,
               int           status,
               char const   *phrase,
@@ -943,6 +1015,10 @@ sip_callback (nua_event_t   event,
     }
     break;
 
+  case nua_i_info:
+    sip_i_info (origin, status, phrase, sip);
+    break;
+
   /* Deprecated events */
   case nua_i_active:
     break;
@@ -1037,7 +1113,7 @@ setup_nua (CallsSipOrigin *self)
                     TAG_IF (use_sips, NUTAG_SIPS_URL (sips_url)),
                     TAG_IF (!STR_IS_NULL_OR_EMPTY (self->proxy), NUTAG_PROXY (proxy_url)),
                     SIPTAG_FROM_STR (from_str),
-                    NUTAG_ALLOW ("INVITE, ACK, BYE, CANCEL, OPTIONS, UPDATE"),
+                    NUTAG_ALLOW ("INVITE, ACK, BYE, CANCEL, OPTIONS, UPDATE, INFO"),
                     NUTAG_SUPPORTED ("replaces, gruu, outbound"),
                     NTATAG_MAX_FORWARDS (70),
                     NUTAG_ENABLEINVITE (1),
