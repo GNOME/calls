@@ -217,6 +217,59 @@ get_event_for_state (CallsRinger   *self,
 }
 
 
+static inline gboolean
+is_ring_state (CuiCallState state)
+{
+  return state == CUI_CALL_STATE_INCOMING;
+}
+
+
+static inline gboolean
+is_active_state (CuiCallState state)
+{
+  switch (state) {
+  case CUI_CALL_STATE_ACTIVE:
+  case CUI_CALL_STATE_CALLING:
+  case CUI_CALL_STATE_HELD:
+    return TRUE;
+  default:
+    return FALSE;
+  }
+}
+
+
+static gboolean
+have_active_call (CallsRinger *self)
+{
+  g_assert (CALLS_IS_RINGER (self));
+
+  for (GList *node = self->calls; node != NULL; node = node->next) {
+    CallsUiCallData *call = node->data;
+
+    if (is_active_state (cui_call_get_state (CUI_CALL (call))))
+      return TRUE;
+  }
+  return FALSE;
+}
+
+
+static gboolean
+have_incoming_call (CallsRinger *self)
+{
+  g_assert (CALLS_IS_RINGER (self));
+
+  for (GList *node = self->calls; node != NULL; node = node->next) {
+    CallsUiCallData *call = node->data;
+
+    if (is_ring_state (cui_call_get_state (CUI_CALL (call))) &&
+        !calls_ui_call_data_get_silenced (call) &&
+        calls_ui_call_data_get_ui_active (call))
+      return TRUE;
+  }
+  return FALSE;
+}
+
+
 static void
 target_state_step (CallsRinger *self)
 {
@@ -271,59 +324,6 @@ set_target_state (CallsRinger   *self,
   self->target_state = state;
 
   target_state_step (self);
-}
-
-
-static inline gboolean
-is_ring_state (CuiCallState state)
-{
-  return state == CUI_CALL_STATE_INCOMING;
-}
-
-
-static inline gboolean
-is_active_state (CuiCallState state)
-{
-  switch (state) {
-  case CUI_CALL_STATE_ACTIVE:
-  case CUI_CALL_STATE_CALLING:
-  case CUI_CALL_STATE_HELD:
-    return TRUE;
-  default:
-    return FALSE;
-  }
-}
-
-
-static gboolean
-have_active_call (CallsRinger *self)
-{
-  g_assert (CALLS_IS_RINGER (self));
-
-  for (GList *node = self->calls; node != NULL; node = node->next) {
-    CallsUiCallData *call = node->data;
-
-    if (is_active_state (cui_call_get_state (CUI_CALL (call))))
-      return TRUE;
-  }
-  return FALSE;
-}
-
-
-static gboolean
-have_incoming_call (CallsRinger *self)
-{
-  g_assert (CALLS_IS_RINGER (self));
-
-  for (GList *node = self->calls; node != NULL; node = node->next) {
-    CallsUiCallData *call = node->data;
-
-    if (is_ring_state (cui_call_get_state (CUI_CALL (call))) &&
-        !calls_ui_call_data_get_silenced (call) &&
-        calls_ui_call_data_get_ui_active (call))
-      return TRUE;
-  }
-  return FALSE;
 }
 
 
