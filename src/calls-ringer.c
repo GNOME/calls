@@ -27,7 +27,9 @@
 
 #include "calls-manager.h"
 #include "calls-ringer.h"
+#include "calls-settings.h"
 #include "calls-ui-call-data.h"
+#include "calls-util.h"
 
 #include "enum-types.h"
 
@@ -270,6 +272,42 @@ have_incoming_call (CallsRinger *self)
 }
 
 
+static gboolean
+have_favourite_incoming_call (CallsRinger *self)
+{
+  g_assert (CALLS_IS_RINGER (self));
+
+  for (GList *node = self->calls; node != NULL; node = node->next) {
+    CallsUiCallData *call = node->data;
+
+    if (is_ring_state (cui_call_get_state (CUI_CALL (call))) &&
+        !calls_ui_call_data_get_silenced (call) &&
+        calls_ui_call_data_get_ui_active (call) &&
+        calls_ui_call_data_get_favourite (call))
+      return TRUE;
+  }
+  return FALSE;
+}
+
+
+static const char *
+get_favourite_sound_file (void)
+{
+  const char *file;
+
+  file = calls_settings_get_favourite_ring_tone (calls_settings_get_default ());
+  if (STR_IS_NULL_OR_EMPTY (file))
+    return NULL;
+
+  if (!g_file_test (file, G_FILE_TEST_EXISTS)) {
+    g_warning ("Configured favourite ring tone '%s' does not exist", file);
+    return NULL;
+  }
+
+  return file;
+}
+
+
 static void
 target_state_step (CallsRinger *self)
 {
@@ -285,7 +323,14 @@ target_state_step (CallsRinger *self)
   self->cancel = g_cancellable_new ();
 
   if (self->state == CALLS_RING_STATE_INACTIVE) {
+    const char *sound_file = NULL;
+
     event = get_event_for_state (self, self->target_state);
+
+    if (have_favourite_incoming_call (self))
+      sound_file = get_favourite_sound_file ();
+
+    lfb_event_set_sound_file (event, sound_file);
 
     lfb_event_trigger_feedback_async (event,
                                       self->cancel,
@@ -361,6 +406,7 @@ call_added_cb (CallsRinger     *self,
                     "swapped-signal::notify::state", G_CALLBACK (update_ring), self,
                     "swapped-signal::notify::silenced", G_CALLBACK (update_ring), self,
                     "swapped-signal::notify::ui-active", G_CALLBACK (update_ring), self,
+                    "swapped-signal::notify::favourite", G_CALLBACK (update_ring), self,
                     NULL);
 
   update_ring (self);

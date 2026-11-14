@@ -52,6 +52,8 @@ void        lfb_event_set_timeout (LfbEvent *self, gint timeout);
 gint        lfb_event_get_timeout (LfbEvent *self);
 void        lfb_event_set_feedback_profile (LfbEvent *self, const char *profile);
 char       *lfb_event_get_feedback_profile (LfbEvent *self);
+void        lfb_event_set_sound_file (LfbEvent *self, const char *sound_file);
+const char *lfb_event_get_sound_file (LfbEvent *self);
 LfbEventState     lfb_event_get_state (LfbEvent *self);
 
 G_END_DECLS

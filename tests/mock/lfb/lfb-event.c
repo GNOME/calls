@@ -20,6 +20,7 @@ enum {
   PROP_STATE,
   PROP_END_REASON,
   PROP_FEEDBACK_PROFILE,
+  PROP_SOUND_FILE,
   PROP_LAST_PROP,
 };
 static GParamSpec *props[PROP_LAST_PROP];
@@ -36,6 +37,7 @@ typedef struct _LfbEvent {
   char         *event;
   gint          timeout;
   gchar        *profile;
+  char         *sound_file;
 
   guint         id;
   LfbEventState state;
@@ -82,6 +84,9 @@ lfb_event_set_property (GObject      *object,
   case PROP_FEEDBACK_PROFILE:
     lfb_event_set_feedback_profile (self, g_value_get_string (value));
     break;
+  case PROP_SOUND_FILE:
+    lfb_event_set_sound_file (self, g_value_get_string (value));
+    break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     break;
@@ -107,6 +112,9 @@ lfb_event_get_property (GObject    *object,
   case PROP_FEEDBACK_PROFILE:
     g_value_set_string (value, self->profile);
     break;
+  case PROP_SOUND_FILE:
+    g_value_set_string (value, self->sound_file);
+    break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     break;
@@ -123,6 +131,7 @@ lfb_event_finalize (GObject *object)
 
   g_clear_pointer (&self->event, g_free);
   g_clear_pointer (&self->profile, g_free);
+  g_clear_pointer (&self->sound_file, g_free);
 
   G_OBJECT_CLASS (lfb_event_parent_class)->finalize (object);
 }
@@ -176,6 +185,14 @@ lfb_event_class_init (LfbEventClass *klass)
       "feedback-profile",
       "Feedback profile",
       "Feedback profile to use for this event",
+      NULL,
+      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_SOUND_FILE] =
+    g_param_spec_string (
+      "sound-file",
+      "Sound file",
+      "Sound file to use for this event",
       NULL,
       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
@@ -365,4 +382,22 @@ lfb_event_get_feedback_profile (LfbEvent *self)
   g_return_val_if_fail (LFB_IS_EVENT (self), NULL);
 
   return g_strdup (self->profile);
+}
+
+void
+lfb_event_set_sound_file (LfbEvent   *self,
+                          const char *sound_file)
+{
+  g_return_if_fail (LFB_IS_EVENT (self));
+
+  if (g_set_str (&self->sound_file, sound_file))
+    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SOUND_FILE]);
+}
+
+const char *
+lfb_event_get_sound_file (LfbEvent *self)
+{
+  g_return_val_if_fail (LFB_IS_EVENT (self), NULL);
+
+  return self->sound_file;
 }
