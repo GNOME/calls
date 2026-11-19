@@ -187,7 +187,9 @@ calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media, int *dtmf_pt)
     if (codec)
       codecs = g_list_append (codecs, codec);
 
-    if (dtmf_pt && g_ascii_strcasecmp (rtpmap->rm_encoding, "telephone-event") == 0)
+    if (dtmf_pt &&
+        g_ascii_strcasecmp (rtpmap->rm_encoding, "telephone-event") == 0 &&
+        rtpmap->rm_rate == 8000) /* TODO we only support 8kHz for now */
       *dtmf_pt = rtpmap->rm_pt;
   }
 
