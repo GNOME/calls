@@ -265,7 +265,13 @@ on_pad_added (GstElement *rtpbin,
 
     g_debug ("%s struct[%u]=%s", GST_PAD_NAME (pad), i, struct_string);
 
+    if (!gst_structure_has_field (structure, "encoding-name"))
+      continue;
+
     encoding = gst_structure_get_string (structure, "encoding-name");
+    if (!encoding)
+      continue;
+
     if (g_ascii_strcasecmp (encoding, "TELEPHONE-EVENT") == 0)
       is_dtmf = TRUE;
   }
