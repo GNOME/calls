@@ -184,8 +184,10 @@ calls_sip_util_get_codecs_from_sdp (sdp_media_t *sdp_media, int *dtmf_pt)
   for (rtpmap = sdp_media->m_rtpmaps; rtpmap != NULL; rtpmap = rtpmap->rm_next) {
     MediaCodecInfo *codec = media_codec_by_payload_id (rtpmap->rm_pt);
 
-    if (codec)
+    if (codec) {
       codecs = g_list_append (codecs, codec);
+      continue;
+    }
 
     if (dtmf_pt &&
         g_ascii_strcasecmp (rtpmap->rm_encoding, "telephone-event") == 0 &&
