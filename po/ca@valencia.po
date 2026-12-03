@@ -5,15 +5,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calls\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-03-15 04:32+0000\n"
-"PO-Revision-Date: 2026-07-17 22:10+0000\n"
+"POT-Creation-Date: 2026-10-12 18:00+0000\n"
+"PO-Revision-Date: 2026-12-03 13:56+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Catalan (Valencian)\n"
 "Language: ca@valencia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Minairó 0.1.0\n"
+"X-Generator: Minairó 1.17.0\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
 #: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
@@ -57,6 +58,7 @@ msgstr ""
 
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -211,7 +213,7 @@ msgstr "Edita el compte: %s"
 
 #: src/calls-account-overview.c:200
 msgid "Add new account"
-msgstr "Afegeix un compte nou"
+msgstr "Afig un compte nou"
 
 #: src/calls-account-overview.c:441
 msgid "VoIP Accounts"
@@ -336,7 +338,7 @@ msgstr "Torna la trucada"
 
 #: src/ui/account-overview.ui:27
 msgid "Add VoIP Accounts"
-msgstr "Afegeix comptes VoIP"
+msgstr "Afig comptes VoIP"
 
 #: src/ui/account-overview.ui:29
 msgid ""
@@ -351,7 +353,7 @@ msgstr ""
 
 #: src/ui/account-overview.ui:38 src/ui/account-overview.ui:77
 msgid "_Add Account"
-msgstr "_Afegeix compte"
+msgstr "_Afig compte"
 
 #: src/ui/call-record-row.ui:67
 msgid "_Delete Call"
@@ -363,7 +365,7 @@ msgstr "_Copia el número"
 
 #: src/ui/call-record-row.ui:76
 msgid "_Add contact"
-msgstr "_Afegeix contacte"
+msgstr "_Afig contacte"
 
 #: src/ui/call-record-row.ui:81
 msgid "_Send SMS"
@@ -420,7 +422,7 @@ msgstr "Trucada nova"
 
 #: src/ui/new-call-header-bar.ui:13
 msgid "Back"
-msgstr "Torna"
+msgstr "Arrere"
 
 #: plugins/provider/mm/calls-mm-call.c:73
 msgid "Unknown reason"
@@ -428,7 +430,7 @@ msgstr "Raó desconeguda"
 
 #: plugins/provider/mm/calls-mm-call.c:74
 msgid "Outgoing call started"
-msgstr "Iniciat una trucada eixint"
+msgstr "Iniciat una trucada ixent"
 
 #: plugins/provider/mm/calls-mm-call.c:75
 msgid "New incoming call"
