@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: calls\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
 "POT-Creation-Date: 2026-10-12 18:00+0000\n"
-"PO-Revision-Date: 2026-12-03 13:56+0000\n"
+"PO-Revision-Date: 2026-12-04 17:45+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Catalan (Valencian)\n"
 "Language: ca@valencia\n"
@@ -90,8 +90,7 @@ msgstr "Els connectors que s'han de carregar automàticament"
 
 #: data/org.gnome.Calls.gschema.xml:20
 msgid "These plugins will be automatically loaded on application startup."
-msgstr ""
-"Aquests connectors es carregaran automàticament a l'inici de l'aplicació."
+msgstr "Estos connectors es carregaran automàticament a l'inici de l'aplicació."
 
 #: data/org.gnome.Calls.gschema.xml:25
 msgid "Audio codecs to use for VoIP calls in order of preference"
@@ -347,9 +346,8 @@ msgid ""
 "yet feature complete (i.e. no encrypted media)."
 msgstr ""
 "Podeu afegir el compte VoIP ací. Vos permetrà fer i rebre trucades VoIP "
-"mitjançant el protocol SIP. Aquesta característica encara és relativament "
-"nova i encara no s'ha completat la característica (és a dir, cap suport "
-"xifrat)."
+"mitjançant el protocol SIP. Esta característica encara és relativament nova "
+"i encara no s'ha completat la característica (és a dir, cap suport xifrat)."
 
 #: src/ui/account-overview.ui:38 src/ui/account-overview.ui:77
 msgid "_Add Account"
