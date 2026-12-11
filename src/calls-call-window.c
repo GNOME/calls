@@ -74,7 +74,7 @@ session_inhibit (CallsCallWindow *self, gboolean inhibit)
                                  "call active");
   } else {
     if (self->inhibit_cookie != 0)
-      gtk_application_uninhibit (gtk_window_get_application (GTK_WINDOW (self)),
+      gtk_application_uninhibit (GTK_APPLICATION (g_application_get_default ()),
                                  self->inhibit_cookie);
     self->inhibit_cookie = 0;
   }
