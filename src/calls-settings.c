@@ -43,7 +43,7 @@ enum {
   PROP_AUTOLOAD_PLUGINS,
   PROP_PREFERRED_AUDIO_CODECS,
   PROP_ALWAYS_ALLOW_SDES,
-  PROP_FAVOURITE_RING_TONE,
+  PROP_FAVORITE_RING_TONE,
   PROP_LAST_PROP
 };
 static GParamSpec *props[PROP_LAST_PROP];
@@ -56,7 +56,7 @@ struct _CallsSettings {
   GStrv      autoload_plugins;
   GStrv      preferred_audio_codecs;
   gboolean   always_allow_sdes;
-  char      *favourite_ring_tone;
+  char      *favorite_ring_tone;
 };
 
 G_DEFINE_TYPE (CallsSettings, calls_settings, G_TYPE_OBJECT)
@@ -91,8 +91,8 @@ calls_settings_set_property (GObject      *object,
     calls_settings_set_always_allow_sdes (self, g_value_get_boolean (value));
     break;
 
-  case PROP_FAVOURITE_RING_TONE:
-    calls_settings_set_favourite_ring_tone (self, g_value_get_string (value));
+  case PROP_FAVORITE_RING_TONE:
+    calls_settings_set_favorite_ring_tone (self, g_value_get_string (value));
     break;
 
   default:
@@ -131,8 +131,8 @@ calls_settings_get_property (GObject    *object,
     g_value_set_boolean (value, calls_settings_get_always_allow_sdes (self));
     break;
 
-  case PROP_FAVOURITE_RING_TONE:
-    g_value_set_string (value, calls_settings_get_favourite_ring_tone (self));
+  case PROP_FAVORITE_RING_TONE:
+    g_value_set_string (value, calls_settings_get_favorite_ring_tone (self));
     break;
 
   default:
@@ -163,8 +163,8 @@ calls_settings_constructed (GObject *object)
                    self, "preferred-audio-codecs", G_SETTINGS_BIND_DEFAULT);
   g_settings_bind (self->settings, "always-allow-sdes",
                    self, "always-allow-sdes", G_SETTINGS_BIND_DEFAULT);
-  g_settings_bind (self->settings, "favourite-ring-tone",
-                   self, "favourite-ring-tone", G_SETTINGS_BIND_DEFAULT);
+  g_settings_bind (self->settings, "favorite-ring-tone",
+                   self, "favorite-ring-tone", G_SETTINGS_BIND_DEFAULT);
 }
 
 
@@ -173,7 +173,7 @@ calls_settings_finalize (GObject *object)
 {
   CallsSettings *self = CALLS_SETTINGS (object);
 
-  g_clear_pointer (&self->favourite_ring_tone, g_free);
+  g_clear_pointer (&self->favorite_ring_tone, g_free);
   g_object_unref (self->settings);
 
   G_OBJECT_CLASS (calls_settings_parent_class)->finalize (object);
@@ -225,10 +225,10 @@ calls_settings_class_init (CallsSettingsClass *klass)
                           FALSE,
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
-  props[PROP_FAVOURITE_RING_TONE] =
-    g_param_spec_string ("favourite-ring-tone",
-                         "favourite ring tone",
-                         "The sound file to use for ringing favourite contacts",
+  props[PROP_FAVORITE_RING_TONE] =
+    g_param_spec_string ("favorite-ring-tone",
+                         "favorite ring tone",
+                         "The sound file to use for ringing favorite contacts",
                          "",
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
@@ -441,32 +441,32 @@ calls_settings_set_always_allow_sdes (CallsSettings *self,
 
 
 /**
- * calls_settings_get_favourite_ring_tone:
+ * calls_settings_get_favorite_ring_tone:
  * @self: A #CallsSettings
  *
  * Returns: (transfer none) (nullable): The sound file path for ringing favourite contacts
  */
 const char *
-calls_settings_get_favourite_ring_tone (CallsSettings *self)
+calls_settings_get_favorite_ring_tone (CallsSettings *self)
 {
   g_return_val_if_fail (CALLS_IS_SETTINGS (self), NULL);
 
-  return self->favourite_ring_tone;
+  return self->favorite_ring_tone;
 }
 
 /**
- * calls_settings_set_favourite_ring_tone:
+ * calls_settings_set_favorite_ring_tone:
  * @self: A #CallsSettings
  * @ring_tone: (nullable): The sound file path
  *
- * Sets the sound file path for ringing favourite contacts
+ * Sets the sound file path for ringing favorite contacts
  */
 void
-calls_settings_set_favourite_ring_tone (CallsSettings *self,
+calls_settings_set_favorite_ring_tone (CallsSettings *self,
                                         const char    *ring_tone)
 {
   g_return_if_fail (CALLS_IS_SETTINGS (self));
 
-  if (g_set_str (&self->favourite_ring_tone, ring_tone))
-    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_FAVOURITE_RING_TONE]);
+  if (g_set_str (&self->favorite_ring_tone, ring_tone))
+    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_FAVORITE_RING_TONE]);
 }

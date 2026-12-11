@@ -295,7 +295,7 @@ get_favourite_sound_file (void)
 {
   const char *file;
 
-  file = calls_settings_get_favourite_ring_tone (calls_settings_get_default ());
+  file = calls_settings_get_favorite_ring_tone (calls_settings_get_default ());
   if (STR_IS_NULL_OR_EMPTY (file))
     return NULL;
 
