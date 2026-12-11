@@ -72,7 +72,6 @@ struct _CallsApplication {
   char               *uri;
   guint               id_sigterm;
   guint               id_sigint;
-  gboolean            shutdown;
   gboolean            db_done;
 };
 
@@ -88,26 +87,6 @@ static guint signals[N_SIGNALS];
 static void start_proper (CallsApplication *self);
 
 
-static void
-quit_calls (CallsApplication *self)
-{
-  g_assert (CALLS_IS_APPLICATION (self));
-
-  if (self->shutdown)
-    return;
-
-  if (self->main_window)
-    gtk_application_remove_window (GTK_APPLICATION (self), GTK_WINDOW (self->main_window));
-
-  if (self->call_window)
-    gtk_application_remove_window (GTK_APPLICATION (self), GTK_WINDOW (self->call_window));
-
-  if (g_application_get_flags (G_APPLICATION (self)) & G_APPLICATION_IS_SERVICE)
-    g_application_release (G_APPLICATION (self));
-
-  self->shutdown = TRUE;
-}
-
 static gboolean
 on_int_or_term_signal (CallsApplication *self)
 {
@@ -118,7 +97,7 @@ on_int_or_term_signal (CallsApplication *self)
   self->id_sigint = 0;
   self->id_sigterm = 0;
 
-  quit_calls (self);
+  g_application_quit (G_APPLICATION (self));
 
   return G_SOURCE_REMOVE;
 }
@@ -577,7 +556,10 @@ app_shutdown (GApplication *application)
   CallsApplication *self = CALLS_APPLICATION (application);
   GMainContext *context = g_main_context_default ();
 
-  quit_calls (self);
+  if (self->main_window)
+    gtk_window_destroy (GTK_WINDOW (self->main_window));
+  if (self->call_window)
+    gtk_window_destroy (GTK_WINDOW (self->call_window));
 
   while (self->record_store && !self->db_done) {
     if (g_timer_elapsed (timer, NULL) > 10)
@@ -765,11 +747,6 @@ finalize (GObject *object)
 
   g_clear_handle_id (&self->id_sigterm, g_source_remove);
   g_clear_handle_id (&self->id_sigint, g_source_remove);
-
-  if (self->main_window)
-    gtk_window_destroy (GTK_WINDOW (self->main_window));
-  if (self->call_window)
-    gtk_window_destroy (GTK_WINDOW (self->call_window));
 
   g_clear_object (&self->record_store);
   g_clear_object (&self->ringer);
