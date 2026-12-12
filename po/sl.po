@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calls master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2025-11-13 08:32+0000\n"
-"PO-Revision-Date: 2025-11-13 21:23+0100\n"
+"POT-Creation-Date: 2026-12-11 22:02+0000\n"
+"PO-Revision-Date: 2026-12-12 10:12+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Poedit-SourceCharset: ISO-8859-1\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:486 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: src/calls-application.c:488 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Klici"
 
@@ -64,6 +64,7 @@ msgstr ""
 
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -116,6 +117,19 @@ msgid ""
 msgstr ""
 "Če želite dovoliti, da se ključi lahko izmenjajo v navadnem besedilu, "
 "potrdite možnost oz. nastavite na »true«, sicer morate nastaviti prenos TLS."
+
+#: data/org.gnome.Calls.gschema.xml:38
+msgid "Sound file to use for ringing favourite contacts"
+msgstr "Zvočna datoteka, ki se uporablja za zvonjenje pri priljubljenih stikih"
+
+#: data/org.gnome.Calls.gschema.xml:39
+msgid ""
+"The sound file to use as a ring tone when receiving a call from a favourite "
+"contact. If empty, favourite contacts use the regular ring tone."
+msgstr ""
+"Zvočna datoteka, ki se uporablja kot zvonjenje ob prejemu klica od "
+"priljubljenega stika. Če polje ostane prazno, se za priljubljene stike "
+"uporablja običajno zvonjenje."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
@@ -218,41 +232,41 @@ msgstr "Dodaj račun"
 msgid "VoIP Accounts"
 msgstr "Računi VoIP"
 
-#: src/calls-application.c:363
+#: src/calls-application.c:368
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "Prekinjen je poskus klica neveljavnega naslova URI »%s«"
 
-#: src/calls-application.c:750
+#: src/calls-application.c:752
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "Ni znano, kako odpreti »%s«"
 
-#: src/calls-application.c:821
+#: src/calls-application.c:823
 msgid "The name of the plugins to load"
 msgstr "Ime vstavka za nalaganje"
 
-#: src/calls-application.c:822
+#: src/calls-application.c:824
 msgid "PLUGIN"
 msgstr "VSTAVEK"
 
-#: src/calls-application.c:827
+#: src/calls-application.c:829
 msgid "Dial a telephone number"
 msgstr "Pokliči telefonsko številko"
 
-#: src/calls-application.c:828
+#: src/calls-application.c:830
 msgid "NUMBER"
 msgstr "ŠTEVILKA"
 
-#: src/calls-application.c:833
+#: src/calls-application.c:835
 msgid "Enable verbose debug messages"
 msgstr "Omogoči podrobna sporočila razhroščevanja"
 
-#: src/calls-application.c:839
+#: src/calls-application.c:841
 msgid "Print current version"
 msgstr "Izpiši trenutno različico"
 
-#: src/calls-best-match.c:504
+#: src/calls-best-match.c:534
 msgid "Anonymous caller"
 msgstr "Anonimni klicatelj"
 
@@ -496,7 +510,7 @@ msgstr "Brez šifriranja"
 msgid "Force encryption"
 msgstr "Vsili šifriranje"
 
-#: plugins/provider/sip/calls-sip-call.c:123
+#: plugins/provider/sip/calls-sip-call.c:125
 msgid "Cryptographic key exchange unsuccessful"
 msgstr "Izmenjava kriptografskih ključev je spodletela"
 
