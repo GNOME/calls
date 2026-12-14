@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calls main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-09-11 00:36+0000\n"
-"PO-Revision-Date: 2026-09-20 23:30+0400\n"
+"POT-Creation-Date: 2026-12-11 22:02+0000\n"
+"PO-Revision-Date: 2026-12-14 11:03+0400\n"
 "Last-Translator: Ramal Rəhimov <jhoaluman@gmail.com>\n"
 "Language-Team: Azerbaijani <contact@azelinux.com>\n"
 "Language: az\n"
@@ -16,10 +16,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Google Antigravity / Gtranslator\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: src/calls-application.c:488 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Zənglər"
 
@@ -31,15 +31,14 @@ msgstr "Telefon"
 msgid "A phone dialer and call handler"
 msgstr "Telefon nömrə yığımı və zəng idarəedicisi"
 
-#. Translators: Search terms to find this application. Do NOT translate or
-#. localize the semicolons! The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Telefon;Zəng;Nömrə yığ;Yığım paneli;PSTN;"
 
 #: data/org.gnome.Calls-daemon.desktop.in:2
 msgid "Calls (daemon)"
-msgstr "Zənglər (deamon)"
+msgstr "Zənglər (demon)"
 
 #: data/org.gnome.Calls-daemon.desktop.in:4
 msgid "A phone dialer and call handler (daemon mode)"
@@ -63,7 +62,7 @@ msgstr ""
 #: data/org.gnome.Calls.metainfo.xml.in:25
 #: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
-msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
+msgstr "Culian Sparber, Evangelos Ribeiro Tzaras"
 
 #. Translators: A screenshot description.
 #: data/org.gnome.Calls.metainfo.xml.in:33
@@ -85,7 +84,7 @@ msgstr "Modem tərəfindən bildirilən ölkə kodu"
 
 #: data/org.gnome.Calls.gschema.xml:14
 msgid "The country code is used for contact name lookup"
-msgstr "Ölkə kodu kontakt adı axtarışı üçün istifadə olunur"
+msgstr "Ölkə kodu əlaqə adı axtarışı üçün istifadə olunur"
 
 #: data/org.gnome.Calls.gschema.xml:19
 msgid "The plugins to load automatically"
@@ -117,12 +116,25 @@ msgid ""
 "Set to true if you want to allow keys to be exchangable in cleartext, "
 "otherwise you must set the TLS transport."
 msgstr ""
-"Açarların açıq mətndə mübadiləsinə icazə vermək istəyirsinizsə, doğru (true)"
-" olaraq təyin edin, əks halda TLS nəqlini təyin etməlisiniz."
+"Açarların açıq mətndə mübadiləsinə icazə vermək istəyirsinizsə, doğru (true) "
+"olaraq təyin edin, əks halda TLS nəqlini təyin etməlisiniz."
+
+#: data/org.gnome.Calls.gschema.xml:38
+msgid "Sound file to use for ringing favourite contacts"
+msgstr "Sevimli əlaqələr zəng çalarkən istifadə olunacaq səs faylı"
+
+#: data/org.gnome.Calls.gschema.xml:39
+msgid ""
+"The sound file to use as a ring tone when receiving a call from a favourite "
+"contact. If empty, favourite contacts use the regular ring tone."
+msgstr ""
+"Sevimli əlaqələrdən zəng gələrkən zəng melodiyası kimi istifadə olunacaq səs "
+"faylı. Boş buraxılarsa, sevimli əlaqələr adi zəng melodiyasından istifadə "
+"edir."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
-msgstr "Standart (başladılmamış) vəziyyət"
+msgstr "Varsayılan (başladılmamış) vəziyyət"
 
 #: src/calls-account.c:166
 msgid "Initializing account…"
@@ -221,41 +233,41 @@ msgstr "Yeni hesab əlavə et"
 msgid "VoIP Accounts"
 msgstr "VoIP Hesabları"
 
-#: src/calls-application.c:362
+#: src/calls-application.c:368
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "Yolverilməz tel URI “%s” yığılmağa cəhd edildi"
 
-#: src/calls-application.c:746
+#: src/calls-application.c:752
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "“%s” necə açılacağı məlum deyil"
 
-#: src/calls-application.c:817
+#: src/calls-application.c:823
 msgid "The name of the plugins to load"
 msgstr "Yüklənəcək qoşmaların adı"
 
-#: src/calls-application.c:818
+#: src/calls-application.c:824
 msgid "PLUGIN"
 msgstr "QOŞMA"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:829
 msgid "Dial a telephone number"
 msgstr "Telefon nömrəsi yığın"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:830
 msgid "NUMBER"
 msgstr "NÖMRƏ"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:835
 msgid "Enable verbose debug messages"
 msgstr "Ətraflı sazlama mesajlarını aktivləşdir"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:841
 msgid "Print current version"
 msgstr "Cari versiyanı göstər"
 
-#: src/calls-best-match.c:504
+#: src/calls-best-match.c:534
 msgid "Anonymous caller"
 msgstr "Anonim zəng edən"
 
@@ -286,7 +298,9 @@ msgstr "Dağda xilasetmə"
 
 #: src/calls-main-window.c:121
 msgid "translator-credits"
-msgstr "Ramal Rəhimov <jhoaluman@gmail.com>"
+msgstr ""
+"Ramal Rəhimov <jhoaluman@gmail.com>\n"
+"Nicat Xalid <nicat.m@pm.me>"
 
 #: src/calls-main-window.c:320
 msgid "Can't place calls: No modem or VoIP account available"
@@ -303,7 +317,7 @@ msgstr "Son zənglər"
 
 #: src/calls-main-window.c:371
 msgid "Contacts"
-msgstr "Kontaktlar"
+msgstr "Əlaqələr"
 
 #: src/calls-main-window.c:379
 msgid "Dial Pad"
@@ -335,7 +349,7 @@ msgstr "Geri zəng et"
 
 #: src/ui/account-overview.ui:27
 msgid "Add VoIP Accounts"
-msgstr "VoIP Hesabları Əlavə Et"
+msgstr "VoIP hesabları əlavə et"
 
 #: src/ui/account-overview.ui:29
 msgid ""
@@ -349,23 +363,23 @@ msgstr ""
 
 #: src/ui/account-overview.ui:38 src/ui/account-overview.ui:77
 msgid "_Add Account"
-msgstr "Hesab _Əlavə Et"
+msgstr "Hesab _əlavə et"
 
 #: src/ui/call-record-row.ui:67
 msgid "_Delete Call"
-msgstr "Zəngi _Sil"
+msgstr "Zəngi _sil"
 
 #: src/ui/call-record-row.ui:71
 msgid "_Copy number"
-msgstr "Nömrəni _Kopyala"
+msgstr "Nömrəni _köçür"
 
 #: src/ui/call-record-row.ui:76
 msgid "_Add contact"
-msgstr "Kontakt _əlavə et"
+msgstr "Əlaqə _əlavə et"
 
 #: src/ui/call-record-row.ui:81
 msgid "_Send SMS"
-msgstr "SMS _Göndər"
+msgstr "SMS _göndər"
 
 #: src/ui/call-selector-item.ui:22
 msgid "On hold"
@@ -373,11 +387,11 @@ msgstr "Gözləmədə"
 
 #: src/ui/contacts-box.ui:47
 msgid "No Contacts Found"
-msgstr "Kontakt Tapılmadı"
+msgstr "Əlaqə tapılmadı"
 
 #: src/ui/history-box.ui:13
 msgid "No Recent Calls"
-msgstr "Son Zəng Yoxdur"
+msgstr "Son zəng yoxdur"
 
 #: src/ui/main-window.ui:66
 msgid "USSD"
@@ -397,12 +411,12 @@ msgstr "_Göndər"
 
 #: src/ui/main-window.ui:155
 msgid "_VoIP Accounts"
-msgstr "_VoIP Hesabları"
+msgstr "_VoIP hesabları"
 
 #. "Calls" is the application name, do not translate
 #: src/ui/main-window.ui:169
 msgid "_About Calls"
-msgstr "Calls _Haqqında"
+msgstr "Zənglər _haqqında"
 
 #: src/ui/new-call-box.ui:36
 msgid "Enter a VoIP address"
@@ -414,7 +428,7 @@ msgstr "SIP Hesabı"
 
 #: src/ui/new-call-header-bar.ui:4
 msgid "New Call"
-msgstr "Yeni Zəng"
+msgstr "Yeni zəng"
 
 #: src/ui/new-call-header-bar.ui:13
 msgid "Back"
@@ -499,7 +513,7 @@ msgstr "Şifrələmə yoxdur"
 msgid "Force encryption"
 msgstr "Şifrələməni məcburi et"
 
-#: plugins/provider/sip/calls-sip-call.c:123
+#: plugins/provider/sip/calls-sip-call.c:125
 msgid "Cryptographic key exchange unsuccessful"
 msgstr "Kriptoqrafik açar mübadiləsi uğursuz oldu"
 
