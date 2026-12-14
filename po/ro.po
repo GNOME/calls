@@ -1,14 +1,14 @@
 # Romanian translation for calls.
 # Copyright (C) 2020 calls's COPYRIGHT HOLDER
 # This file is distributed under the same license as the calls package.
-# Antonio Marin <gnmer.6qxyg@slmail.me>, 2021-2025.
+# Antonio Marin <gnmer.6qxyg@slmail.me>, 2021-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: calls master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2025-11-29 15:32+0000\n"
-"PO-Revision-Date: 2025-12-01 16:26+0100\n"
+"POT-Creation-Date: 2026-12-11 22:02+0000\n"
+"PO-Revision-Date: 2026-12-14 11:17+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
 "Language: ro\n"
@@ -17,10 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2);\n"
-"X-Generator: Gtranslator 48.0\n"
+"X-Generator: Gtranslator 51.0\n"
+"X-DL-VCS-Web: https://gitlab.gnome.org/GNOME/calls/\n"
+"X-DL-Lang: ro\n"
+"X-DL-Module: calls\n"
+"X-DL-Branch: main\n"
+"X-DL-Domain: po\n"
+"X-DL-State: Translating\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: src/calls-application.c:488 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Apeluri"
 
@@ -62,6 +68,7 @@ msgstr ""
 
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -119,6 +126,18 @@ msgid ""
 msgstr ""
 "Trebuie pus „true”(adevărat) dacă se dorește schimbul de chei în text "
 "necifrat, în caz contrar trebuie stabilit transportul TLS."
+
+#: data/org.gnome.Calls.gschema.xml:38
+msgid "Sound file to use for ringing favourite contacts"
+msgstr "Soneria pentru contactele preferate"
+
+#: data/org.gnome.Calls.gschema.xml:39
+msgid ""
+"The sound file to use as a ring tone when receiving a call from a favourite "
+"contact. If empty, favourite contacts use the regular ring tone."
+msgstr ""
+"Fișierul audio folosit ca sonerie atunci când primești un apel de la un "
+"contact preferat. Dacă nu este ales unul, se va folosi soneria principală."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
@@ -221,41 +240,41 @@ msgstr "Adaugă un cont nou"
 msgid "VoIP Accounts"
 msgstr "Conturi VoIP"
 
-#: src/calls-application.c:362
+#: src/calls-application.c:368
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "S-a încercat apelarea un URI telefonic greșit „%s”"
 
-#: src/calls-application.c:746
+#: src/calls-application.c:752
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "Nu știu cum să deschid „%s”"
 
-#: src/calls-application.c:817
+#: src/calls-application.c:823
 msgid "The name of the plugins to load"
 msgstr "Module care se încarcă automat"
 
-#: src/calls-application.c:818
+#: src/calls-application.c:824
 msgid "PLUGIN"
 msgstr "MODUL"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:829
 msgid "Dial a telephone number"
 msgstr "Apelează un număr de telefon"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:830
 msgid "NUMBER"
 msgstr "NUMĂR"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:835
 msgid "Enable verbose debug messages"
 msgstr "Permite mesaje detaliate de depanare"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:841
 msgid "Print current version"
 msgstr "Tipărește versiunea actuală"
 
-#: src/calls-best-match.c:504
+#: src/calls-best-match.c:534
 msgid "Anonymous caller"
 msgstr "Apelant anonim"
 
@@ -507,7 +526,7 @@ msgstr "Fără cifrare"
 msgid "Force encryption"
 msgstr "Forțează cifrarea"
 
-#: plugins/provider/sip/calls-sip-call.c:123
+#: plugins/provider/sip/calls-sip-call.c:125
 msgid "Cryptographic key exchange unsuccessful"
 msgstr "Schimbul de chei criptografice nu a reușit"
 
