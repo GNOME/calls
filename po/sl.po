@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calls master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-12-11 22:02+0000\n"
-"PO-Revision-Date: 2026-12-12 10:12+0100\n"
+"POT-Creation-Date: 2026-12-15 08:32+0000\n"
+"PO-Revision-Date: 2026-12-16 22:24+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Poedit-SourceCharset: ISO-8859-1\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:488 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: src/calls-application.c:467 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Klici"
 
@@ -36,6 +36,7 @@ msgid "A phone dialer and call handler"
 msgstr "Klicalnik in upravljalnik klicev"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon! There MUST not be two consecutive semicolons leading to empty keywords!
 #: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Telefon;Klic;Pogovor;Call;Phone;Dial;Dialer;PSTN;Telefoniranje;Govor;"
@@ -119,13 +120,13 @@ msgstr ""
 "potrdite možnost oz. nastavite na »true«, sicer morate nastaviti prenos TLS."
 
 #: data/org.gnome.Calls.gschema.xml:38
-msgid "Sound file to use for ringing favourite contacts"
+msgid "Sound file to use for ringing favorite contacts"
 msgstr "Zvočna datoteka, ki se uporablja za zvonjenje pri priljubljenih stikih"
 
 #: data/org.gnome.Calls.gschema.xml:39
 msgid ""
-"The sound file to use as a ring tone when receiving a call from a favourite "
-"contact. If empty, favourite contacts use the regular ring tone."
+"The sound file to use as a ring tone when receiving a call from a favorite "
+"contact. If empty, favorite contacts use the regular ring tone."
 msgstr ""
 "Zvočna datoteka, ki se uporablja kot zvonjenje ob prejemu klica od "
 "priljubljenega stika. Če polje ostane prazno, se za priljubljene stike "
@@ -232,37 +233,37 @@ msgstr "Dodaj račun"
 msgid "VoIP Accounts"
 msgstr "Računi VoIP"
 
-#: src/calls-application.c:368
+#: src/calls-application.c:347
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "Prekinjen je poskus klica neveljavnega naslova URI »%s«"
 
-#: src/calls-application.c:752
+#: src/calls-application.c:734
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "Ni znano, kako odpreti »%s«"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:800
 msgid "The name of the plugins to load"
 msgstr "Ime vstavka za nalaganje"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:801
 msgid "PLUGIN"
 msgstr "VSTAVEK"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:806
 msgid "Dial a telephone number"
 msgstr "Pokliči telefonsko številko"
 
-#: src/calls-application.c:830
+#: src/calls-application.c:807
 msgid "NUMBER"
 msgstr "ŠTEVILKA"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:812
 msgid "Enable verbose debug messages"
 msgstr "Omogoči podrobna sporočila razhroščevanja"
 
-#: src/calls-application.c:841
+#: src/calls-application.c:818
 msgid "Print current version"
 msgstr "Izpiši trenutno različico"
 
