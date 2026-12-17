@@ -2,15 +2,16 @@
 # Copyright (C) 2020-2024 calls's COPYRIGHT HOLDER
 # This file is distributed under the same license as the calls package.
 #
-# Emin Tufan Çetin <etcetin@gmail.com>, 2020-2024.
+# Sabri Ünal <yakushabb@gmail.com>, 2025.
+# Emin Tufan Çetin <etcetin@gmail.com>, 2020-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: calls master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2025-11-25 17:14+0000\n"
-"PO-Revision-Date: 2025-11-22 23:48+0300\n"
-"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
+"POT-Creation-Date: 2026-12-15 08:32+0000\n"
+"PO-Revision-Date: 2026-12-17 08:00+0300\n"
+"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +21,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: src/calls-application.c:467 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Çağrılar"
 
@@ -34,6 +35,7 @@ msgstr "Telefon çevirici ve arama işleyici"
 
 # https://gitlab.gnome.org/GNOME/glib/-/issues/443 hatası sebebiyle uygulama adı dahil ingilizce hallerini de koruyalım.
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon! There MUST not be two consecutive semicolons leading to empty keywords!
 #: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Telephone;Call;Phone;Dial;Dialer;Calls;PSTN;Telefon;Arama;Ara;Çağrı;Çevir;Tuşla;Çevirici;Tuşlayıcı;Arayıcı;Çağrıcı;"
@@ -62,6 +64,7 @@ msgstr ""
 
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -116,6 +119,18 @@ msgstr ""
 "(true) olarak belirleyin.Anahtarların düz metinde değiş tokuşuna izin vermek "
 "istiyorsanız doğru olarak belirleyin, diğer durumda TLS aktarımını "
 "ayarlamalısınız."
+
+#: data/org.gnome.Calls.gschema.xml:38
+msgid "Sound file to use for ringing favorite contacts"
+msgstr "Gözde kişiler çaldırırken kullanılacak ses dosyası"
+
+#: data/org.gnome.Calls.gschema.xml:39
+msgid ""
+"The sound file to use as a ring tone when receiving a call from a favorite "
+"contact. If empty, favorite contacts use the regular ring tone."
+msgstr ""
+"Gözde kişiden arama alınırken zil sesi olarak kullanılacak ses dosyası. Eğer "
+"boşsa gözde kişilerde sıradan zil sesi kullanılır."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
@@ -218,41 +233,41 @@ msgstr "Yeni hesap ekle"
 msgid "VoIP Accounts"
 msgstr "VoIP Hesapları"
 
-#: src/calls-application.c:362
+#: src/calls-application.c:347
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "`%s' geçersiz tel URIʼsini arama denendi"
 
-#: src/calls-application.c:746
+#: src/calls-application.c:734
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "`%s' nasıl açılır bilinmiyor"
 
-#: src/calls-application.c:817
+#: src/calls-application.c:800
 msgid "The name of the plugins to load"
 msgstr "Yüklenecek eklentinin adı"
 
-#: src/calls-application.c:818
+#: src/calls-application.c:801
 msgid "PLUGIN"
 msgstr "EKLENTİ"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:806
 msgid "Dial a telephone number"
 msgstr "Telefon numarası çevir"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:807
 msgid "NUMBER"
 msgstr "NUMARA"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:812
 msgid "Enable verbose debug messages"
 msgstr "Ayrıntılı hata ayıklama iletilerini etkinleştir"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:818
 msgid "Print current version"
 msgstr "Geçerli sürümü yazdır"
 
-#: src/calls-best-match.c:504
+#: src/calls-best-match.c:534
 msgid "Anonymous caller"
 msgstr "Anonim çağrı"
 
@@ -496,7 +511,7 @@ msgstr "Şifreleme yok"
 msgid "Force encryption"
 msgstr "Şifrelemeye zorla"
 
-#: plugins/provider/sip/calls-sip-call.c:123
+#: plugins/provider/sip/calls-sip-call.c:125
 msgid "Cryptographic key exchange unsuccessful"
 msgstr "Kriptografik anahtar değiş tokuşu başarısız"
 
