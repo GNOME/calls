@@ -107,7 +107,7 @@ msgstr ""
 
 #: data/org.gnome.Calls.gschema.xml:31
 msgid "Allow insecure crypto key exchange for encrypted media."
-msgstr "Позволяване на несигурен обмен на кллючове за шифриране на медия."
+msgstr "Позволяване на несигурен обмен на ключове за шифриране на медия."
 
 #: data/org.gnome.Calls.gschema.xml:32
 msgid ""
