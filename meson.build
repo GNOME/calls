@@ -128,8 +128,6 @@ test_c_args = [
   '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_86',
   '-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_@0@_@1@'.format(gtk_major, gtk_minor),
   '-DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_@0@_@1@'.format(gtk_major, gtk_minor),
-  # see https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/332
-  '-DEDS_DISABLE_DEPRECATED',
   '-DGMOBILE_USE_UNSTABLE_API',
 ]
 
