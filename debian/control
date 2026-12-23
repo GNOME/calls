@@ -43,10 +43,6 @@ Homepage: https://gitlab.gnome.org/GNOME/calls
 Rules-Requires-Root: no
 
 Package: gnome-calls
-Replaces:
- calls (<< 0.3.0),
-Breaks:
- calls (<< 0.3.0),
 Architecture: any
 Depends:
  callaudiod,
