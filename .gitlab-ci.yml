@@ -1,5 +1,4 @@
 include:
- - 'https://source.puri.sm/Librem5/librem5-ci/raw/master/librem5-pipeline-definitions.yml'
  - 'https://gitlab.gnome.org/GNOME/citemplates/raw/master/flatpak/flatpak_ci_initiative.yml'
  - project: 'Infrastructure/freedesktop-ci-templates'
    ref: 'fb9d50ccb3cbbb4c6dc5f9ef53a0ad3cb0d8a177'
@@ -31,7 +30,7 @@ workflow:
     - if: $CI_COMMIT_BRANCH
 
 variables:
-  DEBIAN_IMAGE: $CI_REGISTRY/gnome/calls/debian:v0.0.2025-09-08
+  DEBIAN_IMAGE: $CI_REGISTRY/gnome/calls/debian:v0.0.2026-12-23
   GIT_SUBMODULE_STRATEGY: normal
   MESON_BUILD_DIR: "_build"
 
@@ -135,13 +134,21 @@ commit-log-check:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH'
 
-package:deb-debian-trixie:arm64:
+package:deb-debian-forky:arm64:
+  stage: package
+  image: "${DEBIAN_IMAGE}-arm64"
   variables:
-    L5_DOCKER_IMAGE: debian:trixie
     DEB_BUILD_PROFILES: nodoc
   tags:
     - aarch64
-  extends: .l5-build-debian-package
+  <<: *build_dep_before_script
+  script:
+    - dpkg-buildpackage -us -uc
+    - mkdir debs
+    - mv ../*.deb debs
+  artifacts:
+    paths:
+      - debs
 
 .vars-devel:
   variables:
