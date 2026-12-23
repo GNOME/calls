@@ -20,8 +20,6 @@ Build-Depends:
  libgom-1.0-dev,
  libgsound-dev,
  libgstreamer1.0-dev,
- libgtk-3-dev,
- libgtk-3-doc <!nodoc>,
  libmm-glib-dev (>= 1.12.0),
  libnm-dev,
  libpeas-2-dev,
