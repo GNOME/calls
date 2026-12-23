@@ -23,6 +23,7 @@ push=0
 list=0
 print_help=0
 no_login=0
+arm64=0
 
 while (($# > 0)); do
         case "${1%%=*}" in
@@ -34,6 +35,7 @@ while (($# > 0)); do
                 --base|-b) read_arg base "$@" || shift;;
                 --version|-v) read_arg base_version "$@" || shift;;
                 --no-login) no_login=1;;
+                --arm64) arm64=1;;
                 *) echo -e "\e[1;31mERROR\e[0m: Unknown option '$1'"; exit 1;;
         esac
         shift
@@ -102,6 +104,13 @@ REGISTRY="registry.gitlab.gnome.org"
 REPO="gnome/calls"
 TAG="${REGISTRY}/${REPO}/${base}:${base_version}"
 
+if [ $arm64 == 1 ]; then
+    TAG="${TAG}-arm64"
+    platform="--platform linux/arm64"
+else
+    platform="--platform linux/amd64"
+fi
+
 if [ $build == 1 ]; then
         echo -e "\e[1;32mBUILDING\e[0m: ${base} as ${TAG}"
         ${CMD} build \
@@ -111,6 +120,7 @@ if [ $build == 1 ]; then
                 --build-arg HOST_USER_ID="$UID" \
                 --tag "${TAG}" \
                 --file "${base}.Dockerfile" .
+               ${platform} \
         exit $?
 fi
 
