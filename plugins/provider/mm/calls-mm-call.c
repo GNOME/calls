@@ -52,13 +52,6 @@ enum {
 };
 static GParamSpec *props[PROP_LAST_PROP];
 
-static void
-notify_id_cb (CallsMMCall *self,
-              const char  *id)
-{
-  calls_call_set_id (CALLS_CALL (self), id);
-}
-
 
 struct CallsMMCallStateReasonMap {
   MMCallStateReason value;
@@ -299,13 +292,11 @@ constructed (GObject *object)
   const char *path;
   gboolean outgoing;
 
-  g_signal_connect_swapped (gdbus_call, "notify::number",
-                            G_CALLBACK (notify_id_cb), self);
   g_signal_connect_swapped (gdbus_call, "state-changed",
                             G_CALLBACK (state_changed_cb), self);
 
   number = mm_call_get_number (self->mm_call);
-  notify_id_cb (self, number);
+  calls_call_set_id (CALLS_CALL (self), number);
 
   state = mm_call_get_state (self->mm_call);
   state_changed_cb (self,
