@@ -155,4 +155,9 @@ incoming call you should send a `USR1` signal to the calls process:
 This plugin is not in active development anymore, so your mileage may vary.
 See [here](ofono.md) for more information.
 
+## Getting in Touch
+
+* Issue tracker: <https://gitlab.gnome.org/GNOME/calls/-/work_items>
+* Matrix: <https://matrix.to/#/#calls:phosh.mobi>
+
 [sofia-sip]: https://github.com/BelledonneCommunications/sofia-sip
