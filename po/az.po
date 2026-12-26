@@ -2,24 +2,23 @@
 # Copyright (C) 2026 calls's COPYRIGHT HOLDER
 # This file is distributed under the same license as the calls package.
 # Ramal Rəhimov <jhoaluman@gmail.com>, 2026.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: calls main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-12-11 22:02+0000\n"
-"PO-Revision-Date: 2026-12-14 11:03+0400\n"
-"Last-Translator: Ramal Rəhimov <jhoaluman@gmail.com>\n"
-"Language-Team: Azerbaijani <contact@azelinux.com>\n"
+"POT-Creation-Date: 2026-12-15 08:32+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:488 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6 src/calls-application.c:467 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Zənglər"
 
@@ -32,6 +31,7 @@ msgid "A phone dialer and call handler"
 msgstr "Telefon nömrə yığımı və zəng idarəedicisi"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon! There MUST not be two consecutive semicolons leading to empty keywords!
 #: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Telefon;Zəng;Nömrə yığ;Yığım paneli;PSTN;"
@@ -49,18 +49,11 @@ msgid "Make phone and SIP calls"
 msgstr "Telefon və SIP zəngləri edin"
 
 #: data/org.gnome.Calls.metainfo.xml.in:10
-msgid ""
-"Calls is a simple, elegant phone dialer and call handler for GNOME. It can "
-"be used with a cellular modem for plain old telephone calls as well as VoIP "
-"calls using the SIP protocol."
-msgstr ""
-"Calls — GNOME üçün sadə və zərif telefon nömrə yığımı və zəng "
-"idarəedicisidir. O, ənənəvi telefon zəngləri üçün mobil modemlə, həmçinin "
-"SIP protokolundan istifadə edərək VoIP zəngləri üçün istifadə edilə bilər."
+msgid "Calls is a simple, elegant phone dialer and call handler for GNOME. It can be used with a cellular modem for plain old telephone calls as well as VoIP calls using the SIP protocol."
+msgstr "Calls — GNOME üçün sadə və zərif telefon nömrə yığımı və zəng idarəedicisidir. O, ənənəvi telefon zəngləri üçün mobil modemlə, həmçinin SIP protokolundan istifadə edərək VoIP zəngləri üçün istifadə edilə bilər."
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.Calls.metainfo.xml.in:25
-#: data/org.gnome.Calls.metainfo.xml.in:27
+#: data/org.gnome.Calls.metainfo.xml.in:25 data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Culian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -96,45 +89,31 @@ msgstr "Bu qoşmalar tətbiq başladıldıqda avtomatik yüklənəcək."
 
 #: data/org.gnome.Calls.gschema.xml:25
 msgid "Audio codecs to use for VoIP calls in order of preference"
-msgstr ""
-"VoIP zəngləri üçün üstünlük sırasına görə istifadə ediləcək audio kodekləri"
+msgstr "VoIP zəngləri üçün üstünlük sırasına görə istifadə ediləcək audio kodekləri"
 
 #: data/org.gnome.Calls.gschema.xml:26
 msgid "The preferred audio codecs to use for VoIP calls (if available)"
-msgstr ""
-"VoIP zəngləri üçün istifadə ediləcək üstünlük verilən audio kodekləri "
-"(mövcud olduqda)"
+msgstr "VoIP zəngləri üçün istifadə ediləcək üstünlük verilən audio kodekləri (mövcud olduqda)"
 
 #: data/org.gnome.Calls.gschema.xml:31
 msgid "Allow insecure crypto key exchange for encrypted media."
-msgstr ""
-"Şifrələnmiş media üçün təhlükəsiz olmayan kriptoqrafik açar mübadiləsinə "
-"icazə ver."
+msgstr "Şifrələnmiş media üçün təhlükəsiz olmayan kriptoqrafik açar mübadiləsinə icazə ver."
 
 #: data/org.gnome.Calls.gschema.xml:32
-msgid ""
-"Set to true if you want to allow keys to be exchangable in cleartext, "
-"otherwise you must set the TLS transport."
-msgstr ""
-"Açarların açıq mətndə mübadiləsinə icazə vermək istəyirsinizsə, doğru (true) "
-"olaraq təyin edin, əks halda TLS nəqlini təyin etməlisiniz."
+msgid "Set to true if you want to allow keys to be exchangable in cleartext, otherwise you must set the TLS transport."
+msgstr "Açarların açıq mətndə mübadiləsinə icazə vermək istəyirsinizsə, doğru (true) olaraq təyin edin, əks halda TLS nəqlini təyin etməlisiniz."
 
 #: data/org.gnome.Calls.gschema.xml:38
-msgid "Sound file to use for ringing favourite contacts"
+msgid "Sound file to use for ringing favorite contacts"
 msgstr "Sevimli əlaqələr zəng çalarkən istifadə olunacaq səs faylı"
 
 #: data/org.gnome.Calls.gschema.xml:39
-msgid ""
-"The sound file to use as a ring tone when receiving a call from a favourite "
-"contact. If empty, favourite contacts use the regular ring tone."
-msgstr ""
-"Sevimli əlaqələrdən zəng gələrkən zəng melodiyası kimi istifadə olunacaq səs "
-"faylı. Boş buraxılarsa, sevimli əlaqələr adi zəng melodiyasından istifadə "
-"edir."
+msgid "The sound file to use as a ring tone when receiving a call from a favorite contact. If empty, favorite contacts use the regular ring tone."
+msgstr "Sevimli əlaqələrdən zəng gələrkən zəng melodiyası kimi istifadə olunacaq səs faylı. Boş buraxılarsa, sevimli əlaqələr adi zəng melodiyasından istifadə edir."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
-msgstr "Varsayılan (başladılmamış) vəziyyət"
+msgstr "Standart (başladılmamış) vəziyyət"
 
 #: src/calls-account.c:166
 msgid "Initializing account…"
@@ -233,37 +212,37 @@ msgstr "Yeni hesab əlavə et"
 msgid "VoIP Accounts"
 msgstr "VoIP Hesabları"
 
-#: src/calls-application.c:368
+#: src/calls-application.c:347
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "Yolverilməz tel URI “%s” yığılmağa cəhd edildi"
 
-#: src/calls-application.c:752
+#: src/calls-application.c:734
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "“%s” necə açılacağı məlum deyil"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:800
 msgid "The name of the plugins to load"
 msgstr "Yüklənəcək qoşmaların adı"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:801
 msgid "PLUGIN"
 msgstr "QOŞMA"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:806
 msgid "Dial a telephone number"
 msgstr "Telefon nömrəsi yığın"
 
-#: src/calls-application.c:830
+#: src/calls-application.c:807
 msgid "NUMBER"
 msgstr "NÖMRƏ"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:812
 msgid "Enable verbose debug messages"
 msgstr "Ətraflı sazlama mesajlarını aktivləşdir"
 
-#: src/calls-application.c:841
+#: src/calls-application.c:818
 msgid "Print current version"
 msgstr "Cari versiyanı göstər"
 
@@ -352,14 +331,8 @@ msgid "Add VoIP Accounts"
 msgstr "VoIP hesabları əlavə et"
 
 #: src/ui/account-overview.ui:29
-msgid ""
-"You can add VoIP account here. It will allow you to place and receive VoIP "
-"calls using the SIP protocol. This feature is still relatively new and not "
-"yet feature complete (i.e. no encrypted media)."
-msgstr ""
-"Burada VoIP hesabı əlavə edə bilərsiniz. Bu, SIP protokolundan istifadə "
-"edərək VoIP zəngləri etməyə və qəbul etməyə imkan verəcək. Bu xüsusiyyət "
-"hələ nisbətən yenidir və tam tamamlanmayıb (yəni şifrələnmiş media yoxdur)."
+msgid "You can add VoIP account here. It will allow you to place and receive VoIP calls using the SIP protocol. This feature is still relatively new and not yet feature complete (i.e. no encrypted media)."
+msgstr "Burada VoIP hesabı əlavə edə bilərsiniz. Bu, SIP protokolundan istifadə edərək VoIP zəngləri etməyə və qəbul etməyə imkan verəcək. Bu xüsusiyyət hələ nisbətən yenidir və tam tamamlanmayıb (yəni şifrələnmiş media yoxdur)."
 
 #: src/ui/account-overview.ui:38 src/ui/account-overview.ui:77
 msgid "_Add Account"
@@ -371,7 +344,7 @@ msgstr "Zəngi _sil"
 
 #: src/ui/call-record-row.ui:71
 msgid "_Copy number"
-msgstr "Nömrəni _köçür"
+msgstr "Nömrəni _kopyala"
 
 #: src/ui/call-record-row.ui:76
 msgid "_Add contact"
@@ -485,18 +458,15 @@ msgstr "Zəng kəsildi (naməlum səbəb kodu: %i)"
 msgid "ModemManager unavailable"
 msgstr "ModemManager əlçatan deyil"
 
-#: plugins/provider/mm/calls-mm-provider.c:86
-#: plugins/provider/ofono/calls-ofono-provider.c:96
+#: plugins/provider/mm/calls-mm-provider.c:86 plugins/provider/ofono/calls-ofono-provider.c:96
 msgid "No voice-capable modem available"
 msgstr "Səs dəstəkli heç bir modem əlçatan deyil"
 
-#: plugins/provider/mm/calls-mm-provider.c:88
-#: plugins/provider/ofono/calls-ofono-provider.c:98
+#: plugins/provider/mm/calls-mm-provider.c:88 plugins/provider/ofono/calls-ofono-provider.c:98
 msgid "Normal"
 msgstr "Normal"
 
-#: plugins/provider/mm/calls-mm-provider.c:458
-#: plugins/provider/ofono/calls-ofono-provider.c:544
+#: plugins/provider/mm/calls-mm-provider.c:458 plugins/provider/ofono/calls-ofono-provider.c:544
 msgid "Initialized"
 msgstr "Başladıldı"
 
