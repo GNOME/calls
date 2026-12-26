@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: calls gnome-41\n"
+"Project-Id-Version: calls gnome-51\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-03-15 04:32+0000\n"
-"PO-Revision-Date: 2026-04-29 19:27+0200\n"
+"POT-Creation-Date: 2026-10-12 18:00+0000\n"
+"PO-Revision-Date: 2026-12-26 16:14+0100\n"
 "Last-Translator: Jose Riha <jose1711@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -46,21 +46,19 @@ msgstr "Telefónny číselník a správca hovorov (režim démona)"
 
 #: data/org.gnome.Calls.metainfo.xml.in:7
 msgid "Make phone and SIP calls"
-msgstr "Uskutočňujte telefónne a SIP hovory"
+msgstr "Uskutočňujte bežné telefonické hovory aj hovory cez SIP"
 
 #: data/org.gnome.Calls.metainfo.xml.in:10
 msgid ""
 "Calls is a simple, elegant phone dialer and call handler for GNOME. It can "
 "be used with a cellular modem for plain old telephone calls as well as VoIP "
 "calls using the SIP protocol."
-msgstr ""
-"Aplikácia Hovory je jednoduchý, elegantný telefónny číselník a správca "
-"hovorov pre GNOME. Je možné ju používať s mobilným modemom pre staré dobré "
-"telefónne hovory, no rovnako tak aj pre hovory VoIP s využitím protokolu SIP."
+msgstr "Aplikácia Hovory je jednoduchý a elegantný telefónny číselník a správca hovorov pre prostredie GNOME. Pomocou mobilného modemu môžete uskutočňovať bežné telefónne hovory. Aplikácia podporuje aj hovory VoIP prostredníctvom protokolu SIP."
 
 # |, no-check-spell
 #. developer_name tag deprecated with Appstream 1.0
 #: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -145,11 +143,11 @@ msgstr "Účet nie je pripojený"
 
 #: src/calls-account.c:184
 msgid "Account encountered an error"
-msgstr "Účet narazil na chybu"
+msgstr "Vyskytla sa chyba účtu"
 
 #: src/calls-account.c:202
 msgid "No reason given"
-msgstr "Nebola udaná žiadna príčina"
+msgstr "Príčina nebola uvedená"
 
 #: src/calls-account.c:205
 msgid "Initialization started"
@@ -177,7 +175,7 @@ msgstr "Spúšťa sa pripájanie"
 
 #: src/calls-account.c:223
 msgid "Connection timed out"
-msgstr "Čas pripojenia vypršal"
+msgstr "Časový limit na pripojenie vypršal"
 
 #: src/calls-account.c:226
 msgid "Domain name could not be resolved"
@@ -219,7 +217,7 @@ msgstr "Účty VoIP"
 #: src/calls-application.c:362
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
-msgstr "Pokus o vytočenie neplatnej tel URI `%s'"
+msgstr "Pokus o vytočenie čísla z neplatného identifikátora URI „%s“ so schémou tel"
 
 #: src/calls-application.c:746
 #, c-format
@@ -292,13 +290,11 @@ msgstr ""
 
 #: src/calls-main-window.c:320
 msgid "Can't place calls: No modem or VoIP account available"
-msgstr ""
-"Nedajú sa uskutočňovať hovory: Nie je dostupný žiadny modem alebo účet "
-"protokolu VoIP"
+msgstr "Nemožno volať. Nie je dostupný žiadny modem ani účet VoIP."
 
 #: src/calls-main-window.c:322
 msgid "Can't place calls: No plugin loaded"
-msgstr "Nedajú sa uskutočňovať hovory: Nie je načítaný žiadny zásuvný modul"
+msgstr "Nemožno volať. Nie je načítaný žiadny zásuvný modul."
 
 #. Recent as in "Recent calls" (the call history)
 #: src/calls-main-window.c:363
@@ -432,7 +428,7 @@ msgstr "Neznáma príčina"
 
 #: plugins/provider/mm/calls-mm-call.c:74
 msgid "Outgoing call started"
-msgstr "Začal odchádzajúci hovor"
+msgstr "Začal sa odchádzajúci hovor"
 
 #: plugins/provider/mm/calls-mm-call.c:75
 msgid "New incoming call"
@@ -495,7 +491,7 @@ msgstr "Inicializované"
 
 #: plugins/provider/ofono/calls-ofono-provider.c:94
 msgid "DBus unavailable"
-msgstr "Zbernica DBus nie je dostupná"
+msgstr "Zbernica D-Bus nie je dostupná"
 
 #: plugins/provider/sip/calls-sip-account-widget.c:644
 msgid "No encryption"
