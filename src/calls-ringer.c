@@ -509,6 +509,7 @@ dispose (GObject *object)
 
   g_cancellable_cancel (self->cancel);
   g_clear_object (&self->cancel);
+  g_clear_list (&self->calls, NULL);
 
   G_OBJECT_CLASS (calls_ringer_parent_class)->dispose (object);
 }
