@@ -170,6 +170,7 @@ calls_plugin_manager_dispose (GObject *object)
   }
 
   g_clear_pointer (&self->plugins, unload_and_free_plugins);
+  g_clear_object (&self->providers);
   g_clear_object (&self->plugin_engine);
 
   G_OBJECT_CLASS (calls_plugin_manager_parent_class)->dispose (object);
