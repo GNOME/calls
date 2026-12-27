@@ -432,7 +432,6 @@ on_delay_set_active (CallsUiCallData *self)
   set_ui_active (self, TRUE);
 
   self->set_active_id = 0;
-  g_object_unref (self);
 
   return G_SOURCE_REMOVE;
 }
@@ -454,7 +453,7 @@ calls_ui_call_data_constructed (GObject *object)
   set_ui_active (self, FALSE);
   self->set_active_id = g_timeout_add (DELAY_UI_MS,
                                        G_SOURCE_FUNC (on_delay_set_active),
-                                       g_object_ref (self));
+                                       self);
 }
 #undef DELAY_UI_MS
 
@@ -569,6 +568,7 @@ calls_ui_call_data_dispose (GObject *object)
 
   g_clear_pointer (&self->origin_id, g_free);
 
+  g_clear_handle_id (&self->set_active_id, g_source_remove);
   g_clear_handle_id (&self->timer_id, g_source_remove);
   g_clear_pointer (&self->timer, g_timer_destroy);
 
