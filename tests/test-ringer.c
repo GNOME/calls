@@ -71,7 +71,10 @@ tear_down_ringer (RingerFixture *fixture,
   g_assert_finalize_object (fixture->call_one);
   g_assert_finalize_object (fixture->ui_call_two);
   g_assert_finalize_object (fixture->call_two);
+
   g_assert_finalize_object (fixture->ringer);
+  g_assert_finalize_object (fixture->manager);
+
   g_main_loop_unref (fixture->loop);
 }
 
