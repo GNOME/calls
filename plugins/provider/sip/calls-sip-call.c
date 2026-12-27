@@ -275,6 +275,7 @@ calls_sip_call_finalize (GObject *object)
   calls_sip_media_pipeline_stop (self->pipeline);
 
   g_clear_object (&self->pipeline);
+  g_clear_object (&self->sdp_crypto_context);
   g_clear_pointer (&self->codecs, g_list_free);
   g_clear_pointer (&self->remote, g_free);
   g_clear_pointer (&self->ip, g_free);
