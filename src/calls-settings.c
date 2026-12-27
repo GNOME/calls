@@ -173,6 +173,8 @@ calls_settings_finalize (GObject *object)
 {
   CallsSettings *self = CALLS_SETTINGS (object);
 
+  g_clear_pointer (&self->preferred_audio_codecs, g_strfreev);
+  g_clear_pointer (&self->autoload_plugins, g_strfreev);
   g_clear_pointer (&self->favorite_ring_tone, g_free);
   g_object_unref (self->settings);
 
