@@ -57,11 +57,6 @@ test_service_providers_parse_de (void)
   CallsEmergencyNumber *number;
   guint index;
 
-  info = g_hash_table_new_full (g_str_hash,
-                                g_str_equal,
-                                NULL,
-                                (GDestroyNotify) calls_emergency_call_country_data_free);
-
   info = calls_service_providers_get_emergency_info_sync (TEST_DATABASE, &err);
 
   g_assert_no_error (err);
