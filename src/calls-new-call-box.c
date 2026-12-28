@@ -322,7 +322,7 @@ static void
 calls_new_call_box_init (CallsNewCallBox *self)
 {
   GListModel *origins;
-  GtkExpression *get_origin_name;
+  g_autoptr (GtkExpression) get_origin_name = NULL;
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
