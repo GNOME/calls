@@ -254,8 +254,7 @@ load_calls (CallsRecordStore *self)
   GomFilter *filter;
   GomSorting *sorting;
 
-  filter = gom_filter_new_is_not_null
-             (CALLS_TYPE_CALL_RECORD, "start");
+  filter = gom_filter_new_is_not_null (CALLS_TYPE_CALL_RECORD, "start");
 
   sorting = gom_sorting_new (CALLS_TYPE_CALL_RECORD,
                              "start",
@@ -314,8 +313,7 @@ set_up_repo (CallsRecordStore *self)
   GList *types = NULL;
 
   if (self->repository) {
-    g_warning ("Opened call record database `%s'"
-               " while repository exists",
+    g_warning ("Opened call record database `%s' while repository exists",
                self->filename);
     return;
   }
@@ -327,12 +325,11 @@ set_up_repo (CallsRecordStore *self)
            self->filename);
   types = g_list_append (types, (gpointer) CALLS_TYPE_CALL_RECORD);
   self->busy++;
-  gom_repository_automatic_migrate_async
-    (repo,
-    RECORD_STORE_VERSION,
-    types,
-    (GAsyncReadyCallback) set_up_repo_migrate_cb,
-    g_object_ref (self));
+  gom_repository_automatic_migrate_async (repo,
+                                          RECORD_STORE_VERSION,
+                                          types,
+                                          (GAsyncReadyCallback) set_up_repo_migrate_cb,
+                                          g_object_ref (self));
 
   self->repository = repo;
 }
@@ -415,13 +412,11 @@ open_repo (CallsRecordStore *self)
   g_debug ("Opening call record database using URI `%s'", uri);
   self->adapter = gom_adapter_new ();
   self->busy++;
-  gom_adapter_open_async
-    (self->adapter,
-    uri,
-    (GAsyncReadyCallback) open_repo_adapter_open_cb,
-    g_object_ref (self));
-
   g_free (uri);
+  gom_adapter_open_async (self->adapter,
+                          uri,
+                          (GAsyncReadyCallback) open_repo_adapter_open_cb,
+                          g_object_ref (self));
 }
 
 
