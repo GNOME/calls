@@ -53,6 +53,7 @@ static GParamSpec *props[PROP_LAST_PROP];
 struct _CallsSipProvider {
   CallsProvider          parent_instance;
 
+  GCancellable          *cancellable;
   GListStore            *origins;
   /* SIP */
   CallsSipContext       *ctx;
@@ -126,6 +127,10 @@ on_origin_pw_looked_up (GObject      *source,
   gboolean can_tel = FALSE;
   SipMediaEncryption media_encryption = SIP_MEDIA_ENCRYPTION_NONE;
 
+  password = secret_password_lookup_finish (result, &error);
+  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+    return;
+
   g_assert (user_data);
 
   data = user_data;
@@ -163,7 +168,6 @@ on_origin_pw_looked_up (GObject      *source,
       (SipMediaEncryption) g_key_file_get_integer (data->key_file, data->name, "MediaEncryption", NULL);
 
   /* PW */
-  password = secret_password_lookup_finish (result, &error);
   if (!direct_mode && error) {
     g_warning ("Could not lookup password: %s", error->message);
     return;
@@ -225,7 +229,7 @@ new_origin_from_keyfile_secret (CallsSipProvider *self,
   data->name = g_strdup (name);
 
   g_debug ("Looking up password for account '%s'", name);
-  secret_password_lookup (calls_secret_get_schema (), NULL,
+  secret_password_lookup (calls_secret_get_schema (), self->cancellable,
                           on_origin_pw_looked_up, data,
                           CALLS_SERVER_ATTRIBUTE, host,
                           CALLS_USERNAME_ATTRIBUTE, user,
@@ -525,6 +529,9 @@ calls_sip_provider_dispose (GObject *object)
 {
   CallsSipProvider *self = CALLS_SIP_PROVIDER (object);
 
+  g_cancellable_cancel (self->cancellable);
+  g_clear_object (&self->cancellable);
+
   g_list_store_remove_all (self->origins);
   g_clear_object (&self->origins);
   g_clear_object (&self->account_widget);
@@ -630,6 +637,7 @@ calls_sip_provider_init (CallsSipProvider *self)
   const char *filename_env = g_getenv ("CALLS_SIP_ACCOUNT_FILE");
   const char *sip_test_env = g_getenv ("CALLS_SIP_TEST");
 
+  self->cancellable = g_cancellable_new ();
   self->origins = g_list_store_new (CALLS_TYPE_ORIGIN);
 
   if (!STR_IS_NULL_OR_EMPTY (filename_env))
