@@ -450,6 +450,10 @@ calls_sip_provider_init_sofia (CallsSipProvider *self,
   return TRUE;
 
 err:
+  g_clear_pointer (&self->ctx->root, su_root_destroy);
+  su_home_deinit (self->ctx->home);
+  g_clear_pointer (&self->ctx, g_free);
+
   self->sip_state = SIP_ENGINE_ERROR;
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SIP_STATE]);
   return FALSE;
