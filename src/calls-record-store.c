@@ -697,6 +697,7 @@ dispose (GObject *object)
   CallsRecordStore *self = CALLS_RECORD_STORE (object);
 
   g_clear_object (&self->repository);
+  g_clear_object (&self->list_store);
 
   G_OBJECT_CLASS (calls_record_store_parent_class)->dispose (object);
 }
