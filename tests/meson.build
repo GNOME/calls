@@ -18,6 +18,10 @@ test_env = [
   'CALLS_SIP_ACCOUNT_FILE=@0@/tests/sip-account.cfg'.format(
     meson.project_build_root(),
   ),
+  'LSAN_OPTIONS=suppressions=@0@/data/leak-suppress.txt'.format(
+    meson.project_source_root(),
+  ),
+  'ASAN_OPTIONS=fast_unwind_on_malloc=0',
 ]
 
 test_cflags = [

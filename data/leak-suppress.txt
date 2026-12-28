@@ -1,0 +1,4 @@
+# Use via environment variable LSAN_OPTIONS=suppressions=data/leak-suppress.txt
+
+# Ignore fontconfig reported leaks. It's caches cause false positives.
+leak:libfontconfig.so.1
