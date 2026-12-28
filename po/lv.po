@@ -7,20 +7,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2026-10-12 18:00+0000\n"
-"PO-Revision-Date: 2026-12-21 21:41+0200\n"
+"POT-Creation-Date: 2026-12-22 19:35+0000\n"
+"PO-Revision-Date: 2026-12-28 17:30+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : "
-"n%10==1 && n%100!=11 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
-#: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6 src/calls-application.c:467 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Zvani"
 
@@ -34,6 +32,9 @@ msgstr "Zvanītājprogramma un zvanu apstrādātājs"
 
 #. Translators: Search terms to find this application. Do NOT translate or
 #. localize the semicolons! The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon! There
+#. MUST not be two consecutive semicolons leading to empty keywords!
 #: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Tālrunis;Telefons;Mobilais;Zvans;Ciparnīca;Zvanītājs;Sastādītājs;PSTN;"
@@ -51,18 +52,11 @@ msgid "Make phone and SIP calls"
 msgstr "Veikt tālruņa un SIP zvanus"
 
 #: data/org.gnome.Calls.metainfo.xml.in:10
-msgid ""
-"Calls is a simple, elegant phone dialer and call handler for GNOME. It can "
-"be used with a cellular modem for plain old telephone calls as well as VoIP "
-"calls using the SIP protocol."
-msgstr ""
-"Lietotne „Zvani” ir vienkārša un eleganta zvanītājprogramma GNOME videi. To "
-"var izmantot ar mobilo sakaru modemiem parastajiem zvaniem, kā arī VoIP "
-"zvaniem, izmantojot SIP protokolu."
+msgid "Calls is a simple, elegant phone dialer and call handler for GNOME. It can be used with a cellular modem for plain old telephone calls as well as VoIP calls using the SIP protocol."
+msgstr "Lietotne „Zvani” ir vienkārša un eleganta zvanītājprogramma GNOME videi. To var izmantot ar mobilo sakaru modemiem parastajiem zvaniem, kā arī VoIP zvaniem, izmantojot SIP protokolu."
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.Calls.metainfo.xml.in:25
-#: data/org.gnome.Calls.metainfo.xml.in:27
+#: data/org.gnome.Calls.metainfo.xml.in:25 data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
@@ -109,12 +103,16 @@ msgid "Allow insecure crypto key exchange for encrypted media."
 msgstr "Atļaut nedrošu šifrēšanas atslēgu apmaiņu šifrētiem medijiem."
 
 #: data/org.gnome.Calls.gschema.xml:32
-msgid ""
-"Set to true if you want to allow keys to be exchangable in cleartext, "
-"otherwise you must set the TLS transport."
-msgstr ""
-"Iestatiet uz true, ja vēlaties atļaut apmainīties ar atslēgām nešifrētā "
-"tekstā, citādi jums ir jāiestata TLS transports."
+msgid "Set to true if you want to allow keys to be exchangable in cleartext, otherwise you must set the TLS transport."
+msgstr "Iestatiet uz true, ja vēlaties atļaut apmainīties ar atslēgām nešifrētā tekstā, citādi jums ir jāiestata TLS transports."
+
+#: data/org.gnome.Calls.gschema.xml:38
+msgid "Sound file to use for ringing favorite contacts"
+msgstr "Skaņas datne zvaniem no izlases kontaktpersonām"
+
+#: data/org.gnome.Calls.gschema.xml:39
+msgid "The sound file to use as a ring tone when receiving a call from a favorite contact. If empty, favorite contacts use the regular ring tone."
+msgstr "Skaņas datne, ko izmantot kā zvana signālu, saņemot zvanu no izlases kontaktpersonas. Ja tukšs, izlases kontaktpersonām izmanto parasto zvana signālu."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
@@ -217,41 +215,41 @@ msgstr "Pievienot jaunu kontu"
 msgid "VoIP Accounts"
 msgstr "VoIP konti"
 
-#: src/calls-application.c:362
+#: src/calls-application.c:347
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
 msgstr "Mēģināja sastādīt nederīgu tālruņa URI „%s”"
 
-#: src/calls-application.c:746
+#: src/calls-application.c:734
 #, c-format
 msgid "Don't know how to open `%s'"
 msgstr "Nezina, kā atvērt „%s”"
 
-#: src/calls-application.c:817
+#: src/calls-application.c:800
 msgid "The name of the plugins to load"
 msgstr "Nosaukums spraudnim, kuru ielādēt"
 
-#: src/calls-application.c:818
+#: src/calls-application.c:801
 msgid "PLUGIN"
 msgstr "SPRAUDNIS"
 
-#: src/calls-application.c:823
+#: src/calls-application.c:806
 msgid "Dial a telephone number"
 msgstr "Sastādīt tālruņa numuru"
 
-#: src/calls-application.c:824
+#: src/calls-application.c:807
 msgid "NUMBER"
 msgstr "NUMURS"
 
-#: src/calls-application.c:829
+#: src/calls-application.c:812
 msgid "Enable verbose debug messages"
 msgstr "Iespējot detalizētus atkļūdošanas ziņojumus"
 
-#: src/calls-application.c:835
+#: src/calls-application.c:818
 msgid "Print current version"
 msgstr "Izvadīt pašreizējo versiju"
 
-#: src/calls-best-match.c:504
+#: src/calls-best-match.c:534
 msgid "Anonymous caller"
 msgstr "Anonīms zvanītājs"
 
@@ -334,14 +332,8 @@ msgid "Add VoIP Accounts"
 msgstr "Pievienot VoIP kontu"
 
 #: src/ui/account-overview.ui:29
-msgid ""
-"You can add VoIP account here. It will allow you to place and receive VoIP "
-"calls using the SIP protocol. This feature is still relatively new and not "
-"yet feature complete (i.e. no encrypted media)."
-msgstr ""
-"Varat pievienot VoIP kontu šeit. Tas jums ļaus sazvanīties ar VoIP, "
-"izmantojot SIP protokolu. Šī iespēja ir salīdzinoši jauna un vēl nav līdz "
-"galam pabeigta (piemēram, nav šifrēti mediji)."
+msgid "You can add VoIP account here. It will allow you to place and receive VoIP calls using the SIP protocol. This feature is still relatively new and not yet feature complete (i.e. no encrypted media)."
+msgstr "Varat pievienot VoIP kontu šeit. Tas jums ļaus sazvanīties ar VoIP, izmantojot SIP protokolu. Šī iespēja ir salīdzinoši jauna un vēl nav līdz galam pabeigta (piemēram, nav šifrēti mediji)."
 
 #: src/ui/account-overview.ui:38 src/ui/account-overview.ui:77
 msgid "_Add Account"
@@ -467,18 +459,15 @@ msgstr "Zvans ir atvienots (nezināms iemesla kods %i)"
 msgid "ModemManager unavailable"
 msgstr "ModemManager nav pieejams"
 
-#: plugins/provider/mm/calls-mm-provider.c:86
-#: plugins/provider/ofono/calls-ofono-provider.c:96
+#: plugins/provider/mm/calls-mm-provider.c:86 plugins/provider/ofono/calls-ofono-provider.c:96
 msgid "No voice-capable modem available"
 msgstr "Nav pieejams modems ar balss iespēju"
 
-#: plugins/provider/mm/calls-mm-provider.c:88
-#: plugins/provider/ofono/calls-ofono-provider.c:98
+#: plugins/provider/mm/calls-mm-provider.c:88 plugins/provider/ofono/calls-ofono-provider.c:98
 msgid "Normal"
 msgstr "Parasts"
 
-#: plugins/provider/mm/calls-mm-provider.c:458
-#: plugins/provider/ofono/calls-ofono-provider.c:544
+#: plugins/provider/mm/calls-mm-provider.c:458 plugins/provider/ofono/calls-ofono-provider.c:544
 msgid "Initialized"
 msgstr "Inicializēts"
 
@@ -495,7 +484,7 @@ msgstr "Bez šifrēšanas"
 msgid "Force encryption"
 msgstr "Obligāta šifrēšana"
 
-#: plugins/provider/sip/calls-sip-call.c:123
+#: plugins/provider/sip/calls-sip-call.c:125
 msgid "Cryptographic key exchange unsuccessful"
 msgstr "Kriptogrāfisko atslēgu apmaiņa bija neveiksmīga"
 
