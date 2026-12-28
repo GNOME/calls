@@ -90,6 +90,21 @@ test:native:
     - ninja -C _build coverage
   coverage: '/^lines:\s+([\d.]+\%)\s+/'
 
+test:asan:
+  stage: test
+  image: "${DEBIAN_IMAGE}"
+  variables:
+    BUILD_OPTS: -Db_sanitize=address
+  tags: []
+  artifacts:
+    paths:
+      - _build-asan/meson-logs
+  <<: *build_dep_before_script
+  script:
+    - meson setup . _build-asan
+    - meson compile -C _build-asan # currently needed to get the schemas compiled
+    - xvfb-run -s -noreset meson test -C _build-asan
+
 build-gtkdoc:
   extends: build:native
   stage: test
