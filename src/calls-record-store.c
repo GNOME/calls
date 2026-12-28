@@ -214,7 +214,7 @@ load_calls_find_cb (GomRepository    *repository,
                     CallsRecordStore *self)
 {
   g_autoptr (GError) error = NULL;
-  GomResourceGroup *group;
+  g_autoptr (GomResourceGroup) group = NULL;
   guint count;
 
   group = gom_repository_find_finish (repository,
