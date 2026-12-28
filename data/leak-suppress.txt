@@ -2,3 +2,8 @@
 
 # Ignore fontconfig reported leaks. It's caches cause false positives.
 leak:libfontconfig.so.1
+
+# GDK leaks somewhere around here in test-application.c
+# (but only if there's more than one of the test functions is run)
+# needs further investigation
+leak:gdk_wayland_surface_create_wl_surface
