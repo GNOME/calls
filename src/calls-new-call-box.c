@@ -330,7 +330,7 @@ calls_new_call_box_init (CallsNewCallBox *self)
   adw_combo_row_set_model (self->origin_list, origins);
   get_origin_name = gtk_property_expression_new (CALLS_TYPE_ORIGIN,
                                                  NULL, "name");
-  adw_combo_row_set_expression(self->origin_list, get_origin_name);
+  adw_combo_row_set_expression (self->origin_list, get_origin_name);
 
   g_signal_connect_object (origins,
                            "items-changed",
