@@ -251,8 +251,8 @@ exit:
 static void
 load_calls (CallsRecordStore *self)
 {
-  GomFilter *filter;
   GomSorting *sorting;
+  g_autoptr (GomFilter) filter = NULL;
 
   filter = gom_filter_new_is_not_null (CALLS_TYPE_CALL_RECORD, "start");
 
@@ -270,8 +270,6 @@ load_calls (CallsRecordStore *self)
                                     sorting,
                                     (GAsyncReadyCallback) load_calls_find_cb,
                                     g_object_ref (self));
-
-  g_object_unref (G_OBJECT (filter));
 }
 
 
@@ -392,9 +390,9 @@ open_repo_adapter_open_cb (GomAdapter       *adapter,
 static void
 open_repo (CallsRecordStore *self)
 {
-  gchar *dir;
-  gint err;
-  gchar *uri;
+  g_autofree char *dir = NULL;
+  g_autofree char *uri = NULL;
+  int err;
 
   if (self->adapter)
     return;
@@ -405,14 +403,11 @@ open_repo (CallsRecordStore *self)
   if (err)
     g_warning ("Could not create Calls data directory `%s': %s",
                dir, g_strerror (errno));
-  g_free (dir);
-
 
   uri = g_strdup_printf ("file:%s", self->filename);
   g_debug ("Opening call record database using URI `%s'", uri);
   self->adapter = gom_adapter_new ();
   self->busy++;
-  g_free (uri);
   gom_adapter_open_async (self->adapter,
                           uri,
                           (GAsyncReadyCallback) open_repo_adapter_open_cb,
@@ -526,7 +521,7 @@ static void
 stamp_call (CallsCallRecord *record,
             const char      *stamp_name)
 {
-  GDateTime *stamp = NULL;
+  g_autoptr (GDateTime) stamp = NULL;
 
   /* Check the call has not already been stamped */
   g_object_get (record,
@@ -541,7 +536,6 @@ stamp_call (CallsCallRecord *record,
   g_object_set (record,
                 stamp_name, stamp,
                 NULL);
-  g_date_time_unref (stamp);
 
   gom_resource_save_async (GOM_RESOURCE (record),
                            (GAsyncReadyCallback) update_cb,
