@@ -251,8 +251,8 @@ exit:
 static void
 load_calls (CallsRecordStore *self)
 {
-  GomSorting *sorting;
   g_autoptr (GomFilter) filter = NULL;
+  g_autoptr (GomSorting) sorting = NULL;
 
   filter = gom_filter_new_is_not_null (CALLS_TYPE_CALL_RECORD, "start");
 
