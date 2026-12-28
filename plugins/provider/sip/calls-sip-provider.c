@@ -418,11 +418,6 @@ calls_sip_provider_init_sofia (CallsSipProvider *self,
   g_assert (CALLS_SIP_PROVIDER (self));
 
   self->ctx = g_new0 (CallsSipContext, 1);
-  if (self->ctx == NULL) {
-    g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
-                 "Could not allocate memory for the SIP context");
-    goto err;
-  }
 
   if (su_init () != su_success) {
     g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
