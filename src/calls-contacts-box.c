@@ -200,7 +200,7 @@ calls_contacts_box_init (CallsContactsBox *self)
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  self->contacts_list = g_list_store_new(FOLKS_TYPE_INDIVIDUAL);
+  self->contacts_list = g_list_store_new (FOLKS_TYPE_INDIVIDUAL);
 
   self->contacts_sorter = gtk_custom_sorter_new ((GCompareDataFunc) contacts_sort_func, NULL, NULL);
   sorted_contacts = gtk_sort_list_model_new (G_LIST_MODEL (g_object_ref (self->contacts_list)), GTK_SORTER (g_object_ref (self->contacts_sorter)));
