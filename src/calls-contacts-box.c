@@ -162,6 +162,10 @@ calls_contacts_box_dispose (GObject *object)
   GtkWidget *child = self->child;
 
   g_clear_pointer (&child, gtk_widget_unparent);
+  g_clear_object (&self->search_query);
+  g_clear_object (&self->search_filter);
+  g_clear_object (&self->contacts_list);
+  g_clear_object (&self->contacts_sorter);
 
   G_OBJECT_CLASS (calls_contacts_box_parent_class)->dispose (object);
 }
