@@ -94,11 +94,22 @@ typedef struct {
 } SipOriginLoadData;
 
 static void
+free_sip_origin_load_data (SipOriginLoadData *data)
+{
+  g_key_file_unref (data->key_file);
+  g_free (data->name);
+  g_free (data);
+}
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (SipOriginLoadData, free_sip_origin_load_data)
+
+
+static void
 on_origin_pw_looked_up (GObject      *source,
                         GAsyncResult *result,
                         gpointer      user_data)
 {
-  SipOriginLoadData *data;
+  g_autoptr (SipOriginLoadData) data = NULL;
 
   g_autoptr (GError) error = NULL;
   g_autofree char *id = NULL;
@@ -150,8 +161,6 @@ on_origin_pw_looked_up (GObject      *source,
   if (g_key_file_has_key (data->key_file, data->name, "MediaEncryption", NULL))
     media_encryption =
       (SipMediaEncryption) g_key_file_get_integer (data->key_file, data->name, "MediaEncryption", NULL);
-
-  g_key_file_unref (data->key_file);
 
   /* PW */
   password = secret_password_lookup_finish (result, &error);
