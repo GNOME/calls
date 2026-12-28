@@ -68,6 +68,7 @@ tests = [
     ['test-plugins.c', calls_sources],
     {'extra_test_deps': [calls_plugins, plugins_test_depends]},
   ],
+  ['record-store', ['test-record-store.c']],
   [
     'ringer',
     ['mock-call.c', 'test-ringer.c'],
