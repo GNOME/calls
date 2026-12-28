@@ -2,74 +2,77 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # SPDX-FileCopyrightText: 2024 Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/calls/issues/\n"
-"POT-Creation-Date: 2024-08-21 10:48+0000\n"
-"PO-Revision-Date: 2024-09-11 22:47+0300\n"
-"Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Language-Team: Latvian <lata-l10n@googlegroups.com>\n"
+"POT-Creation-Date: 2026-10-12 18:00+0000\n"
+"PO-Revision-Date: 2026-12-21 21:41+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 :"
-" 2);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : "
+"n%10==1 && n%100!=11 ? 1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Calls.desktop.in:3 data/org.gnome.Calls.metainfo.xml:6
-#: src/calls-application.c:490 src/ui/call-window.ui:4 src/ui/main-window.ui:4
+#: data/org.gnome.Calls.desktop.in:2 data/org.gnome.Calls.metainfo.xml.in:6
+#: src/calls-application.c:482 src/ui/call-window.ui:4 src/ui/main-window.ui:4
 msgid "Calls"
 msgstr "Zvani"
 
-#: data/org.gnome.Calls.desktop.in:4 data/org.gnome.Calls-daemon.desktop.in:4
+#: data/org.gnome.Calls.desktop.in:3 data/org.gnome.Calls-daemon.desktop.in:3
 msgid "Phone"
 msgstr "Tālrunis"
 
-#: data/org.gnome.Calls.desktop.in:5
+#: data/org.gnome.Calls.desktop.in:4
 msgid "A phone dialer and call handler"
 msgstr "Zvanītājprogramma un zvanu apstrādātājs"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Calls.desktop.in:7 data/org.gnome.Calls-daemon.desktop.in:7
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Calls.desktop.in:6 data/org.gnome.Calls-daemon.desktop.in:6
 msgid "Telephone;Call;Phone;Dial;Dialer;PSTN;"
 msgstr "Tālrunis;Telefons;Mobilais;Zvans;Ciparnīca;Zvanītājs;Sastādītājs;PSTN;"
 
-#: data/org.gnome.Calls-daemon.desktop.in:3
+#: data/org.gnome.Calls-daemon.desktop.in:2
 msgid "Calls (daemon)"
 msgstr "Zvani (dēmons)"
 
-#: data/org.gnome.Calls-daemon.desktop.in:5
+#: data/org.gnome.Calls-daemon.desktop.in:4
 msgid "A phone dialer and call handler (daemon mode)"
 msgstr "Zvanītājprogramma un zvanu apstrādātājs (dēmona režīms)"
 
-#: data/org.gnome.Calls.metainfo.xml:7
+#: data/org.gnome.Calls.metainfo.xml.in:7
 msgid "Make phone and SIP calls"
 msgstr "Veikt tālruņa un SIP zvanus"
 
-#: data/org.gnome.Calls.metainfo.xml:10
+#: data/org.gnome.Calls.metainfo.xml.in:10
 msgid ""
 "Calls is a simple, elegant phone dialer and call handler for GNOME. It can "
 "be used with a cellular modem for plain old telephone calls as well as VoIP "
 "calls using the SIP protocol."
 msgstr ""
-"Lietotne “Zvani” ir vienkārša un eleganta zvanītājprogramma GNOME videi. To "
+"Lietotne „Zvani” ir vienkārša un eleganta zvanītājprogramma GNOME videi. To "
 "var izmantot ar mobilo sakaru modemiem parastajiem zvaniem, kā arī VoIP "
 "zvaniem, izmantojot SIP protokolu."
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.Calls.metainfo.xml:25
+#: data/org.gnome.Calls.metainfo.xml.in:25
+#: data/org.gnome.Calls.metainfo.xml.in:27
 msgid "Julian Sparber, Evangelos Ribeiro Tzaras"
 msgstr "Julian Sparber, Evangelos Ribeiro Tzaras"
 
 #. Translators: A screenshot description.
-#: data/org.gnome.Calls.metainfo.xml:33
+#: data/org.gnome.Calls.metainfo.xml.in:33
 msgid "Placing a call"
 msgstr "Zvanīšana"
 
 #. Translators: A screenshot description.
-#: data/org.gnome.Calls.metainfo.xml:38
+#: data/org.gnome.Calls.metainfo.xml.in:38
 msgid "The call history"
 msgstr "Zvanu vēsture"
 
@@ -99,20 +102,19 @@ msgstr "Audio kodeki, ko izmantot VoIP zvaniem, vēlamības secībā"
 
 #: data/org.gnome.Calls.gschema.xml:26
 msgid "The preferred audio codecs to use for VoIP calls (if available)"
-msgstr "Vēlamais audio kodeks, ko izmantot VoIP zvaniem (ja tāds ir pieejams)"
+msgstr "Vēlamie audio kodeki, ko izmantot VoIP zvaniem (ja pieejami)"
 
 #: data/org.gnome.Calls.gschema.xml:31
 msgid "Allow insecure crypto key exchange for encrypted media."
-msgstr "Šifrētiem datu nesējiem atļaut nedrošo šifrēšanas atslēgu apmaiņu."
+msgstr "Atļaut nedrošu šifrēšanas atslēgu apmaiņu šifrētiem medijiem."
 
 #: data/org.gnome.Calls.gschema.xml:32
-#| msgid "Set to true if you want to allow with keys exchanged in cleartext."
 msgid ""
 "Set to true if you want to allow keys to be exchangable in cleartext, "
 "otherwise you must set the TLS transport."
 msgstr ""
-"Iestatiet uz “patiess”, ja vēlaties atļaut apmainīties ar atslēgām nešifrētā"
-" tekstā, citādi jums ir jāiestata TLS transports."
+"Iestatiet uz true, ja vēlaties atļaut apmainīties ar atslēgām nešifrētā "
+"tekstā, citādi jums ir jāiestata TLS transports."
 
 #: src/calls-account.c:163
 msgid "Default (uninitialized) state"
@@ -140,7 +142,7 @@ msgstr "Atvienojas no servera…"
 
 #: src/calls-account.c:181
 msgid "Account is offline"
-msgstr "Konts ir nesaistē"
+msgstr "Konts ir bezsaistē"
 
 #: src/calls-account.c:184
 msgid "Account encountered an error"
@@ -184,11 +186,11 @@ msgstr "Domēna nosaukumu nevarēja noteikt"
 
 #: src/calls-account.c:229
 msgid "Server did not accept username or password"
-msgstr "Serveris nepieņem lietotājvārdu vai paroli"
+msgstr "Serveris nepieņēma lietotājvārdu vai paroli"
 
 #: src/calls-account.c:232
 msgid "Connecting complete"
-msgstr "Savienojums ir pabeigts"
+msgstr "Savienošanās ir pabeigta"
 
 #: src/calls-account.c:235
 msgid "Starting to disconnect"
@@ -215,49 +217,45 @@ msgstr "Pievienot jaunu kontu"
 msgid "VoIP Accounts"
 msgstr "VoIP konti"
 
-#: src/calls-application.c:367
+#: src/calls-application.c:362
 #, c-format
 msgid "Tried dialing invalid tel URI `%s'"
-msgstr "Mēģināja sastādīt nederīgu tālruņa URI “%s”"
+msgstr "Mēģināja sastādīt nederīgu tālruņa URI „%s”"
 
-#: src/calls-application.c:732
+#: src/calls-application.c:746
 #, c-format
 msgid "Don't know how to open `%s'"
-msgstr "Nezina, kā atvērt “%s”"
+msgstr "Nezina, kā atvērt „%s”"
 
-#: src/calls-application.c:796
+#: src/calls-application.c:817
 msgid "The name of the plugins to load"
 msgstr "Nosaukums spraudnim, kuru ielādēt"
 
-#: src/calls-application.c:797
+#: src/calls-application.c:818
 msgid "PLUGIN"
 msgstr "SPRAUDNIS"
 
-#: src/calls-application.c:802
-msgid "Whether to present the main window on startup"
-msgstr "Vai, startējot lietotni, rādīt galveno logu"
-
-#: src/calls-application.c:808
+#: src/calls-application.c:823
 msgid "Dial a telephone number"
 msgstr "Sastādīt tālruņa numuru"
 
-#: src/calls-application.c:809
+#: src/calls-application.c:824
 msgid "NUMBER"
 msgstr "NUMURS"
 
-#: src/calls-application.c:814
+#: src/calls-application.c:829
 msgid "Enable verbose debug messages"
-msgstr "Ieslēgt detalizētus atkļūdošanas ziņojumus"
+msgstr "Iespējot detalizētus atkļūdošanas ziņojumus"
 
-#: src/calls-application.c:820
+#: src/calls-application.c:835
 msgid "Print current version"
-msgstr "Drukāt pašreizējo versiju"
+msgstr "Izvadīt pašreizējo versiju"
 
 #: src/calls-best-match.c:504
 msgid "Anonymous caller"
 msgstr "Anonīms zvanītājs"
 
-#: src/calls-call-record-row.c:95
+#: src/calls-call-record-row.c:97
 #, c-format
 msgid ""
 "%s\n"
@@ -266,48 +264,44 @@ msgstr ""
 "%s\n"
 "vakar"
 
-#: src/calls-emergency-call-types.c:257
+#: src/calls-emergency-call-types.c:337
 msgid "Police"
 msgstr "Policija"
 
-#: src/calls-emergency-call-types.c:260
+#: src/calls-emergency-call-types.c:340
 msgid "Ambulance"
 msgstr "Neatliekamā palīdzība"
 
-#: src/calls-emergency-call-types.c:263
+#: src/calls-emergency-call-types.c:343
 msgid "Fire Brigade"
 msgstr "Ugunsdzēsēji"
 
-#: src/calls-emergency-call-types.c:266
+#: src/calls-emergency-call-types.c:346
 msgid "Mountain Rescue"
 msgstr "Kalnu glābēji"
 
-#: src/calls-main-window.c:119
+#: src/calls-main-window.c:121
 msgid "translator-credits"
 msgstr "Rūdolfs Mazurs"
 
-#: src/calls-main-window.c:174
-msgid "USSD"
-msgstr "USSD"
-
-#: src/calls-main-window.c:312
+#: src/calls-main-window.c:320
 msgid "Can't place calls: No modem or VoIP account available"
 msgstr "Nevar zvanīt — nav pieejama modema vai VoIP konta"
 
-#: src/calls-main-window.c:314
+#: src/calls-main-window.c:322
 msgid "Can't place calls: No plugin loaded"
 msgstr "Nevar zvanīt — nav ielādēts spraudnis"
 
 #. Recent as in "Recent calls" (the call history)
-#: src/calls-main-window.c:356
+#: src/calls-main-window.c:363
 msgid "Recent"
 msgstr "Nesenās"
 
-#: src/calls-main-window.c:364
+#: src/calls-main-window.c:371
 msgid "Contacts"
 msgstr "Kontakti"
 
-#: src/calls-main-window.c:372
+#: src/calls-main-window.c:379
 msgid "Dial Pad"
 msgstr "Ciparnīca"
 
@@ -329,7 +323,7 @@ msgstr "Neatbildēts zvans no %s"
 
 #: src/calls-notifier.c:80
 msgid "Missed call from unknown caller"
-msgstr "Neatbildēts zvans no nezināma numura"
+msgstr "Neatbildēts zvans no nezināma zvanītāja"
 
 #: src/calls-notifier.c:86
 msgid "Call back"
@@ -353,27 +347,27 @@ msgstr ""
 msgid "_Add Account"
 msgstr "_Pievienot kontu"
 
-#: src/ui/call-record-row.ui:64
+#: src/ui/call-record-row.ui:67
 msgid "_Delete Call"
 msgstr "_Dzēst zvanu"
 
-#: src/ui/call-record-row.ui:68
+#: src/ui/call-record-row.ui:71
 msgid "_Copy number"
 msgstr "_Kopēt numuru"
 
-#: src/ui/call-record-row.ui:73
+#: src/ui/call-record-row.ui:76
 msgid "_Add contact"
 msgstr "_Pievienot kontaktu"
 
-#: src/ui/call-record-row.ui:78
+#: src/ui/call-record-row.ui:81
 msgid "_Send SMS"
 msgstr "_Sūtīt SMS"
 
 #: src/ui/call-selector-item.ui:22
 msgid "On hold"
-msgstr "Uzgaida"
+msgstr "Aizturēts"
 
-#: src/ui/contacts-box.ui:37
+#: src/ui/contacts-box.ui:47
 msgid "No Contacts Found"
 msgstr "Nav atrastu kontaktu"
 
@@ -381,32 +375,36 @@ msgstr "Nav atrastu kontaktu"
 msgid "No Recent Calls"
 msgstr "Nav nesenu zvanu"
 
-#: src/ui/main-window.ui:76
+#: src/ui/main-window.ui:66
+msgid "USSD"
+msgstr "USSD"
+
+#: src/ui/main-window.ui:78
 msgid "_Cancel"
 msgstr "At_celt"
 
-#: src/ui/main-window.ui:84
+#: src/ui/main-window.ui:87
 msgid "_Close"
 msgstr "_Aizvērt"
 
-#: src/ui/main-window.ui:90
+#: src/ui/main-window.ui:93
 msgid "_Send"
 msgstr "_Sūtīt"
 
-#: src/ui/main-window.ui:143
+#: src/ui/main-window.ui:155
 msgid "_VoIP Accounts"
 msgstr "_VoIP konti"
 
 #. "Calls" is the application name, do not translate
-#: src/ui/main-window.ui:157
+#: src/ui/main-window.ui:169
 msgid "_About Calls"
 msgstr "P_ar Zvaniem"
 
-#: src/ui/new-call-box.ui:32
+#: src/ui/new-call-box.ui:36
 msgid "Enter a VoIP address"
 msgstr "Ievadiet VoIP adresi"
 
-#: src/ui/new-call-box.ui:56
+#: src/ui/new-call-box.ui:60
 msgid "SIP Account"
 msgstr "SIP konts"
 
@@ -477,10 +475,10 @@ msgstr "Nav pieejams modems ar balss iespēju"
 #: plugins/provider/mm/calls-mm-provider.c:88
 #: plugins/provider/ofono/calls-ofono-provider.c:98
 msgid "Normal"
-msgstr "Normāls"
+msgstr "Parasts"
 
 #: plugins/provider/mm/calls-mm-provider.c:458
-#: plugins/provider/ofono/calls-ofono-provider.c:546
+#: plugins/provider/ofono/calls-ofono-provider.c:544
 msgid "Initialized"
 msgstr "Inicializēts"
 
@@ -488,14 +486,14 @@ msgstr "Inicializēts"
 msgid "DBus unavailable"
 msgstr "DBus nav pieejams"
 
-#: plugins/provider/sip/calls-sip-account-widget.c:636
+#: plugins/provider/sip/calls-sip-account-widget.c:644
 msgid "No encryption"
 msgstr "Bez šifrēšanas"
 
 #. TODO Optional encryption
-#: plugins/provider/sip/calls-sip-account-widget.c:643
+#: plugins/provider/sip/calls-sip-account-widget.c:651
 msgid "Force encryption"
-msgstr "Piespiest šifrēt"
+msgstr "Obligāta šifrēšana"
 
 #: plugins/provider/sip/calls-sip-call.c:123
 msgid "Cryptographic key exchange unsuccessful"
@@ -503,11 +501,11 @@ msgstr "Kriptogrāfisko atslēgu apmaiņa bija neveiksmīga"
 
 #: plugins/provider/sip/sip-account-widget.ui:11
 msgid "_Log In"
-msgstr "_Ierakstīties"
+msgstr "P_ierakstīties"
 
 #: plugins/provider/sip/sip-account-widget.ui:28
 msgid "_Apply"
-msgstr "_Pielietot"
+msgstr "_Lietot"
 
 #: plugins/provider/sip/sip-account-widget.ui:38
 msgid "_Delete"
@@ -518,17 +516,16 @@ msgid "Server"
 msgstr "Serveris"
 
 #: plugins/provider/sip/sip-account-widget.ui:66
-#| msgid "Display Name"
-msgid "Display Name (Optional)"
-msgstr "Attēlojamais vārds (neobligāts)"
-
-#: plugins/provider/sip/sip-account-widget.ui:76
 msgid "User ID"
 msgstr "Lietotāja ID"
 
-#: plugins/provider/sip/sip-account-widget.ui:82
+#: plugins/provider/sip/sip-account-widget.ui:72
 msgid "Password"
 msgstr "Parole"
+
+#: plugins/provider/sip/sip-account-widget.ui:82
+msgid "Display Name (Optional)"
+msgstr "Attēlojamais vārds (neobligāts)"
 
 #: plugins/provider/sip/sip-account-widget.ui:92
 msgid "Port"
@@ -542,35 +539,14 @@ msgstr "Transports"
 msgid "Media Encryption"
 msgstr "Mediju šifrēšana"
 
-#: plugins/provider/sip/sip-account-widget.ui:117
+#: plugins/provider/sip/sip-account-widget.ui:113
+msgid "Proxy (Optional)"
+msgstr "Starpniekserveris (neobligāts)"
+
+#: plugins/provider/sip/sip-account-widget.ui:123
 msgid "Use for Phone Calls"
 msgstr "Izmantot tālruņa zvaniem"
 
-#: plugins/provider/sip/sip-account-widget.ui:123
+#: plugins/provider/sip/sip-account-widget.ui:129
 msgid "Automatically Connect"
 msgstr "Automātiski savienoties"
-
-#~ msgid "Whether to allow using SDES for SRTP without TLS as the transport"
-#~ msgstr "Vai atļaut izmantot SDES priekš SRTP bez LTS transporta slāņa"
-
-#~ msgid "Account overview"
-#~ msgstr "Konta pārskats"
-
-#~ msgid "Call"
-#~ msgstr "Zvanīt"
-
-#~ msgid "_Keyboard shortcuts"
-#~ msgstr "_Tastatūras īsinājumtaustiņi"
-
-#~ msgid "_Help"
-#~ msgstr "_Palīdzība"
-
-#~ msgid "Add Account"
-#~ msgstr "Pievienot kontu"
-
-#~ msgid "Manage Account"
-#~ msgstr "Pārvaldīt kontu"
-
-#~ msgid "Optional"
-#~ msgstr "Neobligāts"
-
