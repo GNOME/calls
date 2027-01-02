@@ -89,16 +89,13 @@ media_codec_by_payload_id (guint payload_id)
 /* media_codec_get_gst_structure:
  *
  * @codec: A #MediaCodecInfo
- * @use_srtp: Whether to use SRTP
  *
- * Returns: (transfer full): The capability string describing GstCaps.
- * Used for the RTP source element.
+ * Returns: (transfer full): The #GstCaps used for the 'request-pt-map' signal of RTPBin
  */
 GstStructure *
-media_codec_get_gst_structure (MediaCodecInfo *codec,
-                               gboolean        use_srtp)
+media_codec_get_gst_structure (MediaCodecInfo *codec)
 {
-  return gst_structure_new (use_srtp ? "application/x-srtp" : "application/x-rtp",
+  return gst_structure_new ("application/x-rtp",
                             "media", G_TYPE_STRING, "audio",
                             "clock-rate", G_TYPE_INT, codec->clock_rate,
                             "encoding-name", G_TYPE_STRING, codec->name,

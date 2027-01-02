@@ -556,9 +556,9 @@ on_request_pt_map (GstElement *object,
   g_debug ("request pt map for %u", pt);
 
   if (pt == self->codec->payload_id)
-    structure = media_codec_get_gst_structure (self->codec, self->use_srtp);
+    structure = media_codec_get_gst_structure (self->codec);
   else if (pt == self->dtmf_pt)
-    structure = gst_structure_new (self->use_srtp ? "application/x-srtp" : "application/x-rtp",
+    structure = gst_structure_new ("application/x-rtp",
                                    "media", G_TYPE_STRING, "audio",
                                    "clock-rate", G_TYPE_INT, 8000,
                                    "encoding-name", G_TYPE_STRING, "TELEPHONE-EVENT",
